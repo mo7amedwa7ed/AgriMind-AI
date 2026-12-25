@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root { --forest:#123D2A; --green:#1F6B45; --emerald:#2E8B57; --lime:#A3C76D; --bg:#F5F7F2; --ink:#1B2921; --muted:#718078; }
+html, body, [class*="css"] { font-family:'DM Sans',sans-serif; color:var(--ink); }
+.stApp { background:var(--bg); }
+.block-container { max-width:1440px; padding-top:2rem; padding-bottom:3rem; }
+[data-testid="stSidebar"] { background:#102F23; border-right:1px solid rgba(255,255,255,.08); }
+[data-testid="stSidebar"] * { color:#EAF2EB !important; }
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color:#D1DFD4 !important; }
+.brand { display:flex; align-items:center; gap:12px; padding:12px 4px 24px; }
+.brand-mark { width:46px; height:46px; display:grid; place-items:center; background:#244F39; border:1px solid #477457; border-radius:15px; font-size:23px; }
+.brand-name { font-family:Manrope,sans-serif; font-size:21px; font-weight:800; letter-spacing:-.7px; color:#fff; }
+.brand-name span { color:#A3C76D; }
+.brand-subtitle { font-size:9px; letter-spacing:2px; color:#AFC6B3; margin-top:1px; }
+.sidebar-caption { font-size:10px; letter-spacing:1.7px; color:#9AB3A1; font-weight:700; margin:10px 0; }
+.status-card { display:flex; align-items:center; gap:9px; background:#1B4431; border:1px solid #315B43; padding:11px 12px; border-radius:12px; color:#EAF2EB; font-size:12px; }
+.status-dot { width:8px; height:8px; border-radius:50%; background:#A3C76D; box-shadow:0 0 0 4px #315B43; }
+[data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] { border-radius:10px; padding:9px 12px; }
+[data-testid="stSidebar"] [aria-current="page"] { background:#244F39; }
+h1,h2,h3 { font-family:Manrope,sans-serif !important; color:var(--forest) !important; letter-spacing:-.7px; }
+h1 { font-size:2.25rem !important; font-weight:800 !important; }
+h2 { font-size:1.45rem !important; font-weight:750 !important; }
+h3 { font-size:1.08rem !important; font-weight:700 !important; }
+.eyebrow { color:var(--emerald); font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase; margin-bottom:7px; }
+.page-subtitle { color:var(--muted); font-size:15px; margin-top:-8px; margin-bottom:24px; }
+.hero { background:linear-gradient(115deg,#123D2A 0%,#1F6B45 68%,#367A4F 100%); padding:34px 38px; border-radius:24px; color:#fff; position:relative; overflow:hidden; box-shadow:0 14px 36px rgba(18,61,42,.14); }
+.hero:after { content:'🌾'; position:absolute; right:6%; top:12%; font-size:100px; opacity:.16; transform:rotate(-12deg); }
+.hero h1 { color:#fff !important; font-size:2.55rem !important; margin:0 0 8px; }
+.hero p { color:#DCEADF; font-size:15px; max-width:650px; line-height:1.65; }
+.hero-tag { display:inline-block; color:#D8EDB5; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18); border-radius:30px; padding:6px 12px; font-size:10px; letter-spacing:1.5px; font-weight:700; margin-bottom:15px; }
+.metric-card,.feature-card,.panel { background:#fff; border:1px solid #E7ECE5; border-radius:17px; padding:19px 20px; box-shadow:0 4px 18px rgba(28,55,38,.035); }
+.metric-label { color:#77857C; font-size:12px; font-weight:600; }
+.metric-value { color:#173D2A; font-family:Manrope,sans-serif; font-size:27px; font-weight:800; margin:5px 0 1px; }
+.metric-note { color:#89958D; font-size:11px; }
+.feature-icon { font-size:25px; margin-bottom:12px; }
+.feature-title { font-family:Manrope,sans-serif; color:#173D2A; font-size:16px; font-weight:800; margin-bottom:5px; }
+.feature-desc { color:#718078; font-size:12px; line-height:1.6; min-height:55px; }
+.result-panel { background:linear-gradient(135deg,#123D2A,#246A45); border-radius:18px; padding:24px; color:white; }
+.result-label { color:#D4E7D7; font-size:12px; }
+.result-value { font-family:Manrope,sans-serif; font-size:31px; font-weight:800; color:#fff; margin:4px 0; }
+.result-caption { color:#D4E7D7; font-size:12px; }
+div[data-testid="stForm"] { background:white; padding:20px; border:1px solid #E6ECE5; border-radius:17px; }
+.stButton > button, .stFormSubmitButton > button { background:#1F6B45; color:white; border:0; border-radius:10px; padding:.62rem 1.1rem; font-weight:700; }
+.stButton > button:hover, .stFormSubmitButton > button:hover { background:#123D2A; color:white; border:0; }
+[data-testid="stMetric"] { background:white; border:1px solid #E7ECE5; padding:14px 16px; border-radius:14px; }
+[data-testid="stDataFrame"] { border:1px solid #E7ECE5; border-radius:12px; }
+div[data-testid="stAlert"] { border-radius:12px; }
+hr { border-color:#E5EBE3; }
+.small-muted { color:#718078; font-size:12px; }

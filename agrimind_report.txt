@@ -1,0 +1,2594 @@
+=== ENVIRONMENT ===
+python 3.11.3
+scikit-learn 1.9.1
+numpy 2.4.6
+pandas 3.0.5
+joblib 1.6.0
+xgboost 3.2.0
+
+=== FILES ===
+.env (77 bytes)
+.gitattributes (76 bytes)
+.gitignore (400 bytes)
+.pytest_cache/.gitignore (37 bytes)
+.pytest_cache/CACHEDIR.TAG (191 bytes)
+.pytest_cache/README.md (302 bytes)
+.pytest_cache/v/cache/nodeids (465 bytes)
+.vscode/settings.json (44 bytes)
+app/inspect_agrimind.py (4851 bytes)
+Data/Crop Recommendation Dataset/Crop_recommendation.csv (150034 bytes)
+Data/crop Yeild prediction dataset/crop_yield_test.csv (274583 bytes)
+Data/crop Yeild prediction dataset/crop_yield_train.csv (1187277 bytes)
+Data/crop Yeild prediction dataset/sample_submission.csv (14505 bytes)
+Data/Irrigation Prediction Dataset/sample_submission.csv (2970019 bytes)
+Data/Irrigation Prediction Dataset/test.csv (32975070 bytes)
+Data/Irrigation Prediction Dataset/train.csv (80091580 bytes)
+models/crop_recommendation_model.pkl (3576345 bytes)
+models/crop_yield_prediction_model.pkl (929 bytes)
+models/crop_yield_scaler.pkl (1759 bytes)
+models/irrigation_prediction_model.pkl (301192618 bytes)
+Notebooks/crop_recommendation_prediction.ipynb (959048 bytes)
+Notebooks/Crop_Yield_prediction.ipynb (1415162 bytes)
+Notebooks/irrigation_prediction.ipynb (781667 bytes)
+package-lock.json (101 bytes)
+tests/test_agrimind.py (5339 bytes)
+tests/test_api.py (823 bytes)
+
+=== MODELS ===
+
+--- models/crop_recommendation_model.pkl ---
+object: sklearn.ensemble._forest.RandomForestClassifier
+  feature_names_in_: ['N', 'P', 'K', 'temperature', 'humidity', 'ph', 'rainfall']
+  n_features_in_: 7
+  classes_: ['apple', 'banana', 'blackgram', 'chickpea', 'coconut', 'coffee', 'cotton', 'grapes', 'jute', 'kidneybeans', 'lentil', 'maize', 'mango', 'mothbeans', 'mungbean', 'muskmelon', 'orange', 'papaya', 'pigeonpeas', 'pomegranate', 'rice', 'watermelon']
+  feature_importances_: [0.09636333302406673, 0.1508498667073542, 0.17539256542455192, 0.07237530192534172, 0.22422658789267352, 0.050608119279420875, 0.2301842257465911]
+  params: {'bootstrap': True, 'ccp_alpha': 0.0, 'class_weight': None, 'criterion': 'gini', 'max_depth': None, 'max_features': 'sqrt', 'max_leaf_nodes': None, 'max_samples': None, 'min_impurity_decrease': 0.0, 'min_samples_leaf': 1, 'min_samples_split': 2, 'min_weight_fraction_leaf': 0.0, 'monotonic_cst': None, 'n_estimators': 100, 'n_jobs': None, 'oob_score': False, 'random_state': 42, 'verbose': 0, 'warm_start': False}
+
+--- models/crop_yield_prediction_model.pkl ---
+object: sklearn.linear_model._base.LinearRegression
+  n_features_in_: 23
+  params: {'copy_X': True, 'fit_intercept': True, 'n_jobs': None, 'positive': False, 'tol': 1e-06}
+
+--- models/crop_yield_scaler.pkl ---
+object: sklearn.preprocessing._data.StandardScaler
+  feature_names_in_: ['soil_ph', 'soil_moisture', 'avg_temperature', 'total_rainfall', 'fertilizer_amount', 'pesticide_usage', 'sunlight_hours', 'nitrogen_content', 'phosphorus_content', 'potassium_content', 'irrigation_frequency', 'month_sin', 'month_cos', 'crop_type_Corn', 'crop_type_Rice', 'crop_type_Soybean', 'crop_type_Wheat', 'region_East', 'region_North', 'region_South', 'region_West', 'season_Spring', 'season_Summer']
+  n_features_in_: 23
+  mean_: [6.487620291628419, 29.67014486775222, 22.547731138621163, 662.7593229557281, 174.1376606169896, 7.520342659563852, 2001.8675042670723, 1.7501882849071515, 0.8504101288538596, 1.2561820730796183, 3.5169270833333335, 0.0038209506169659363, 0.011218447480439134, 0.20807291666666666, 0.19713541666666667, 0.19010416666666666, 0.2046875, 0.20755208333333333, 0.2046875, 0.19114583333333332, 0.19114583333333332, 0.33619791666666665, 0.3463541666666667]
+  scale_: [1.1546827171727747, 11.553123092083354, 7.20181269701424, 317.0981077720269, 71.25010479674893, 4.317374399344612, 579.2772055002, 0.7262044455250637, 0.37459505023364376, 0.4304213800693843, 1.699639954181422, 0.7021996572697227, 0.7118814424486674, 0.40592927711178095, 0.39783544859945097, 0.3923831959738323, 0.403473081312434, 0.40555420850649104, 0.40347308131243403, 0.3932036415556688, 0.3932036415556688, 0.4724075332757298, 0.47580769003800844]
+  params: {'copy': True, 'with_mean': True, 'with_std': True}
+
+--- models/irrigation_prediction_model.pkl ---
+object: sklearn.pipeline.Pipeline
+  feature_names_in_: ['Soil_Type', 'Soil_pH', 'Soil_Moisture', 'Organic_Carbon', 'Electrical_Conductivity', 'Temperature_C', 'Humidity', 'Rainfall_mm', 'Sunlight_Hours', 'Wind_Speed_kmh', 'Crop_Type', 'Crop_Growth_Stage', 'Season', 'Irrigation_Type', 'Water_Source', 'Field_Area_hectare', 'Mulching_Used', 'Previous_Irrigation_mm', 'Region']
+  n_features_in_: 19
+  classes_: ['High', 'Low', 'Medium']
+  preprocessor: sklearn.compose._column_transformer.ColumnTransformer
+    feature_names_in_: ['Soil_Type', 'Soil_pH', 'Soil_Moisture', 'Organic_Carbon', 'Electrical_Conductivity', 'Temperature_C', 'Humidity', 'Rainfall_mm', 'Sunlight_Hours', 'Wind_Speed_kmh', 'Crop_Type', 'Crop_Growth_Stage', 'Season', 'Irrigation_Type', 'Water_Source', 'Field_Area_hectare', 'Mulching_Used', 'Previous_Irrigation_mm', 'Region']
+    n_features_in_: 19
+    columns for categorical: ['Soil_Type', 'Crop_Type', 'Crop_Growth_Stage', 'Season', 'Irrigation_Type', 'Water_Source', 'Mulching_Used', 'Region']
+    categorical: sklearn.preprocessing._encoders.OneHotEncoder
+      feature_names_in_: ['Soil_Type', 'Crop_Type', 'Crop_Growth_Stage', 'Season', 'Irrigation_Type', 'Water_Source', 'Mulching_Used', 'Region']
+      n_features_in_: 8
+      categories_: [array(['Clay', 'Loamy', 'Sandy', 'Silt'], dtype=object), array(['Cotton', 'Maize', 'Potato', 'Rice', 'Sugarcane', 'Wheat'],
+      dtype=object), array(['Flowering', 'Harvest', 'Sowing', 'Vegetative'], dtype=object), array(['Kharif', 'Rabi', 'Zaid'], dtype=object), array(['Canal', 'Drip', 'Rainfed', 'Sprinkler'], dtype=object), array(['Groundwater', 'Rainwater', 'Reservoir', 'River'], dtype=object), array(['No', 'Yes'], dtype=object), array(['Central', 'East', 'North', 'South', 'West'], dtype=object)]
+      params: {'categories': 'auto', 'drop': None, 'dtype': <class 'numpy.float64'>, 'feature_name_combiner': 'concat', 'handle_unknown': 'ignore', 'max_categories': None, 'min_frequency': None, 'sparse_output': True}
+    columns for remainder: ['Soil_pH', 'Soil_Moisture', 'Organic_Carbon', 'Electrical_Conductivity', 'Temperature_C', 'Humidity', 'Rainfall_mm', 'Sunlight_Hours', 'Wind_Speed_kmh', 'Field_Area_hectare', 'Previous_Irrigation_mm']
+    remainder: sklearn.preprocessing._function_transformer.FunctionTransformer
+      feature_names_in_: ['Soil_pH', 'Soil_Moisture', 'Organic_Carbon', 'Electrical_Conductivity', 'Temperature_C', 'Humidity', 'Rainfall_mm', 'Sunlight_Hours', 'Wind_Speed_kmh', 'Field_Area_hectare', 'Previous_Irrigation_mm']
+      n_features_in_: 11
+      params: {'accept_sparse': True, 'check_inverse': False, 'feature_names_out': 'one-to-one', 'func': None, 'inv_kw_args': None, 'inverse_func': None, 'kw_args': None, 'validate': False}
+    params: {'n_jobs': None, 'remainder': 'passthrough', 'sparse_threshold': 0.3, 'transformer_weights': None, 'transformers': [('categorical', OneHotEncoder(handle_unknown='ignore'), ['Soil_Type', 'Crop_Type', 'Crop_Growth_Stage', 'Season', 'Irrigation_Type', 'Water_Source', 'Mulching_Used', 'Region'])], 'verbose': False, 'verbose_feature_names_out': True}
+  classifier: sklearn.ensemble._forest.RandomForestClassifier
+    n_features_in_: 43
+    classes_: ['High', 'Low', 'Medium']
+    feature_importances_: [0.0012525818301637624, 0.0011567424025027723, 0.0012419161468988046, 0.001195329053889792, 0.0010440300035764376, 0.0011890675441561902, 0.0010210361483218248, 0.0011405461398066483, 0.0011157682330064239, 0.0009947270554860068, 0.03928403894827002, 0.05883667168558195, 0.057137920639292385, 0.041994685171547835, 0.0012839622143590377, 0.0012753427370526527, 0.0012446037800125072, 0.001332586123932529, 0.0011834142794929269, 0.001126460323267144, 0.0012146264822766285, 0.0015038381992401096, 0.0010728326244324453, 0.001128763109594723, 0.001339539655365251, 0.048861231645434364, 0.045267753710372415, 0.0011181298195238464, 0.001147375351542192, 0.0010877973533946568, 0.0011825036849547033, 0.0011428430917609547, 0.010009408588284632, 0.2642688260103968, 0.008812730107145917, 0.01045221604880291, 0.13303795816658479, 0.011457170393152622, 0.10386636483706246, 0.010012784696843424, 0.1035303603325144, 0.009661292972849199, 0.012772222657852796]
+    params: {'bootstrap': True, 'ccp_alpha': 0.0, 'class_weight': 'balanced', 'criterion': 'gini', 'max_depth': None, 'max_features': 'sqrt', 'max_leaf_nodes': None, 'max_samples': None, 'min_impurity_decrease': 0.0, 'min_samples_leaf': 1, 'min_samples_split': 2, 'min_weight_fraction_leaf': 0.0, 'monotonic_cst': None, 'n_estimators': 100, 'n_jobs': -1, 'oob_score': False, 'random_state': 42, 'verbose': 0, 'warm_start': False}
+
+=== DATASETS ===
+
+--- Data/Crop Recommendation Dataset/Crop_recommendation.csv ---
+shape: (2200, 8)
+N                int64
+P                int64
+K                int64
+temperature    float64
+humidity       float64
+ph             float64
+rainfall       float64
+label              str
+    N   P   K  temperature   humidity        ph    rainfall label
+0  90  42  43    20.879744  82.002744  6.502985  202.935536  rice
+1  85  58  41    21.770462  80.319644  7.038096  226.655537  rice
+2  60  55  44    23.004459  82.320763  7.840207  263.964248  rice
+              count unique   top freq        mean        std        min        25%        50%         75%         max
+N            2200.0    NaN   NaN  NaN   50.551818  36.917334        0.0       21.0       37.0       84.25       140.0
+P            2200.0    NaN   NaN  NaN   53.362727  32.985883        5.0       28.0       51.0        68.0       145.0
+K            2200.0    NaN   NaN  NaN   48.149091  50.647931        5.0       20.0       32.0        49.0       205.0
+temperature  2200.0    NaN   NaN  NaN   25.616244   5.063749   8.825675  22.769375  25.598693   28.561654   43.675493
+humidity     2200.0    NaN   NaN  NaN   71.481779  22.263812   14.25804  60.261953  80.473146   89.948771   99.981876
+ph           2200.0    NaN   NaN  NaN     6.46948   0.773938   3.504752   5.971693   6.425045    6.923643    9.935091
+rainfall     2200.0    NaN   NaN  NaN  103.463655  54.958389  20.211267  64.551686  94.867624  124.267508  298.560117
+label          2200     22  rice  100         NaN        NaN        NaN        NaN        NaN         NaN         NaN
+label values: ['apple', 'banana', 'blackgram', 'chickpea', 'coconut', 'coffee', 'cotton', 'grapes', 'jute', 'kidneybeans', 'lentil', 'maize', 'mango', 'mothbeans', 'mungbean', 'muskmelon', 'orange', 'papaya', 'pigeonpeas', 'pomegranate', 'rice', 'watermelon']
+
+--- Data/crop Yeild prediction dataset/crop_yield_test.csv ---
+shape: (1200, 17)
+id                        int64
+soil_ph                 float64
+soil_moisture           float64
+avg_temperature         float64
+total_rainfall          float64
+fertilizer_amount       float64
+pesticide_usage         float64
+sunlight_hours          float64
+nitrogen_content        float64
+phosphorus_content      float64
+potassium_content       float64
+irrigation_frequency      int64
+crop_type                   str
+region                      str
+season                      str
+harvest_date                str
+field_id                    str
+   id   soil_ph  soil_moisture  avg_temperature  total_rainfall  fertilizer_amount  pesticide_usage  sunlight_hours  nitrogen_content  phosphorus_content  potassium_content  irrigation_frequency crop_type region  season harvest_date field_id
+0   0  6.345910      45.168174        18.878330      402.879335          55.482636         9.868763     1965.143907          2.322380            1.454562           1.264197                     4      Rice  South  Summer   2021-06-29    F0288
+1   1  5.883224      18.481114        24.393752     1120.207408         217.295757         4.652121     2209.117515          2.498442            0.985981           1.792262                     5   Soybean   East  Autumn   2021-04-28    F0083
+2   2  6.773234      38.289133        11.834019      838.467434         285.188113         8.591166     2771.285499          1.227889            0.403052           1.888120                     6      Rice  North  Spring   2021-05-10    F0073
+                       count unique         top freq         mean         std          min          25%          50%         75%          max
+id                    1200.0    NaN         NaN  NaN        599.5  346.554469          0.0       299.75        599.5      899.25       1199.0
+soil_ph               1200.0    NaN         NaN  NaN     6.486399     1.16142     4.500047     5.467575     6.468738    7.517364     8.498231
+soil_moisture         1200.0    NaN         NaN  NaN    29.903112   11.600778    10.002113    20.080985    30.145237   40.107033    49.944457
+avg_temperature       1200.0    NaN         NaN  NaN    22.224601    7.206323    10.008254    16.006294     22.13431   28.264939    34.998121
+total_rainfall        1200.0    NaN         NaN  NaN   656.937138  321.129717   100.337783   369.879444   672.673478  926.226563   1199.62194
+fertilizer_amount     1200.0    NaN         NaN  NaN   168.948586   72.165879    50.027558   103.686785   165.617385  230.077816   299.862631
+pesticide_usage       1200.0    NaN         NaN  NaN     7.393134    4.392082     0.013226     3.433593     7.442773   11.084808    14.982245
+sunlight_hours        1200.0    NaN         NaN  NaN  2002.226674  575.218388  1000.360078  1513.584028  1997.843163  2500.63299  2999.781129
+nitrogen_content      1200.0    NaN         NaN  NaN     1.751486    0.731164     0.503572     1.111761     1.722873    2.404878     2.997893
+phosphorus_content    1200.0    NaN         NaN  NaN     0.841193    0.368943     0.200504     0.530475      0.83547    1.151909       1.4997
+potassium_content     1200.0    NaN         NaN  NaN     1.233377    0.435689     0.501885     0.865218     1.206298    1.624206     1.999577
+irrigation_frequency  1200.0    NaN         NaN  NaN        3.445    1.704229          1.0          2.0          3.0         5.0          6.0
+crop_type               1200      5       Wheat  248          NaN         NaN          NaN          NaN          NaN         NaN          NaN
+region                  1200      5        East  250          NaN         NaN          NaN          NaN          NaN         NaN          NaN
+season                  1200      3      Spring  420          NaN         NaN          NaN          NaN          NaN         NaN          NaN
+harvest_date            1200    348  2021-02-28   11          NaN         NaN          NaN          NaN          NaN         NaN          NaN
+field_id                1200    457       F0108    9          NaN         NaN          NaN          NaN          NaN         NaN          NaN
+crop_type values: ['Barley', 'Corn', 'Rice', 'Soybean', 'Wheat']
+region values: ['Central', 'East', 'North', 'South', 'West']
+season values: ['Autumn', 'Spring', 'Summer']
+
+--- Data/crop Yeild prediction dataset/crop_yield_train.csv ---
+shape: (4800, 18)
+id                        int64
+soil_ph                 float64
+soil_moisture           float64
+avg_temperature         float64
+total_rainfall          float64
+fertilizer_amount       float64
+pesticide_usage         float64
+sunlight_hours          float64
+nitrogen_content        float64
+phosphorus_content      float64
+potassium_content       float64
+irrigation_frequency      int64
+crop_type                   str
+region                      str
+season                      str
+harvest_date                str
+field_id                    str
+yield_tpha              float64
+   id   soil_ph  soil_moisture  avg_temperature  total_rainfall  fertilizer_amount  pesticide_usage  sunlight_hours  nitrogen_content  phosphorus_content  potassium_content  irrigation_frequency crop_type region  season harvest_date field_id  yield_tpha
+0   0  7.831719      37.192725        32.270297      145.627849         124.830027        11.132490     1911.116978          1.445159            0.698938           1.074339                     3   Soybean  South  Autumn   2021-03-09    F0138    3.790277
+1   1  6.685905      23.715684        25.852201      599.005355         120.168428        11.846171     2011.488102          0.525983            1.137722           1.718454                     3   Soybean  South  Spring   2021-07-18    F0393    5.660778
+2   2  8.338307      20.481400        18.202587      333.247698         270.799112        10.588497     1929.725597          2.996184            1.079680           1.386601                     5   Soybean  North  Summer   2021-11-20    F0066    7.098251
+                       count unique         top  freq         mean          std          min          25%          50%         75%          max
+id                    4800.0    NaN         NaN   NaN       2399.5  1385.784976          0.0      1199.75       2399.5     3599.25       4799.0
+soil_ph               4800.0    NaN         NaN   NaN     6.488921      1.15745     4.500123     5.486213     6.498052    7.469106     8.498871
+soil_moisture         4800.0    NaN         NaN   NaN    29.773509    11.450575     10.00631    19.946112    29.458503   39.664469    49.986928
+avg_temperature       4800.0    NaN         NaN   NaN    22.611837     7.216816    10.006311    16.366475     22.75194   28.930034    34.995129
+total_rainfall        4800.0    NaN         NaN   NaN    664.89952   317.139245   100.052936   397.722256   663.965012  938.935865  1199.891075
+fertilizer_amount     4800.0    NaN         NaN   NaN   174.118162    71.013714    50.048716   114.161062   174.802816  233.623204   299.933021
+pesticide_usage       4800.0    NaN         NaN   NaN     7.503675     4.321436     0.000083     3.704181     7.534955   11.224521    14.996841
+sunlight_hours        4800.0    NaN         NaN   NaN  1998.422659   580.119404  1001.189516  1501.017794  1993.580169  2510.73952   2998.53737
+nitrogen_content      4800.0    NaN         NaN   NaN     1.743984     0.725161     0.500042     1.102405     1.742928    2.376288      2.99993
+phosphorus_content    4800.0    NaN         NaN   NaN     0.849754     0.374612     0.200136     0.523522     0.858752    1.167919     1.499794
+potassium_content     4800.0    NaN         NaN   NaN     1.259443     0.431053     0.500013     0.893486     1.266509    1.635346      1.99991
+irrigation_frequency  4800.0    NaN         NaN   NaN       3.5175      1.70021          1.0          2.0          4.0         5.0          6.0
+crop_type               4800      5       Wheat   986          NaN          NaN          NaN          NaN          NaN         NaN          NaN
+region                  4800      5       North   985          NaN          NaN          NaN          NaN          NaN         NaN          NaN
+season                  4800      3      Spring  1643          NaN          NaN          NaN          NaN          NaN         NaN          NaN
+harvest_date            4800    365  2021-05-05    26          NaN          NaN          NaN          NaN          NaN         NaN          NaN
+field_id                4800    498       F0143    20          NaN          NaN          NaN          NaN          NaN         NaN          NaN
+yield_tpha            4800.0    NaN         NaN   NaN     6.266544      1.15283     2.336034     5.456201     6.300939     7.08069     9.539713
+crop_type values: ['Barley', 'Corn', 'Rice', 'Soybean', 'Wheat']
+region values: ['Central', 'East', 'North', 'South', 'West']
+season values: ['Autumn', 'Spring', 'Summer']
+
+--- Data/crop Yeild prediction dataset/sample_submission.csv ---
+shape: (1200, 2)
+id              int64
+yield_tpha    float64
+   id  yield_tpha
+0   0      0.1111
+1   1      0.2222
+2   2      0.3333
+             count        mean         std     min       25%       50%       75%        max
+id          1200.0  599.500000  346.554469  0.0000  299.7500  599.5000  899.2500  1199.0000
+yield_tpha  1200.0    0.551612    0.288348  0.1111    0.3333    0.5555    0.7777     0.9999
+
+--- Data/Irrigation Prediction Dataset/sample_submission.csv ---
+shape: (270000, 2)
+id                 int64
+Irrigation_Need      str
+       id Irrigation_Need
+0  630000             Low
+1  630001             Low
+2  630002             Low
+                    count unique  top    freq      mean           std       min        25%       50%        75%       max
+id               270000.0    NaN  NaN     NaN  764999.5  77942.430678  630000.0  697499.75  764999.5  832499.25  899999.0
+Irrigation_Need    270000      1  Low  270000       NaN           NaN       NaN        NaN       NaN        NaN       NaN
+Irrigation_Need values: ['Low']
+
+--- Data/Irrigation Prediction Dataset/test.csv ---
+shape: (270000, 20)
+id                           int64
+Soil_Type                      str
+Soil_pH                    float64
+Soil_Moisture              float64
+Organic_Carbon             float64
+Electrical_Conductivity    float64
+Temperature_C              float64
+Humidity                   float64
+Rainfall_mm                float64
+Sunlight_Hours             float64
+Wind_Speed_kmh             float64
+Crop_Type                      str
+Crop_Growth_Stage              str
+Season                         str
+Irrigation_Type                str
+Water_Source                   str
+Field_Area_hectare         float64
+Mulching_Used                  str
+Previous_Irrigation_mm     float64
+Region                         str
+       id Soil_Type  Soil_pH  Soil_Moisture  Organic_Carbon  Electrical_Conductivity  Temperature_C  Humidity  Rainfall_mm  Sunlight_Hours  Wind_Speed_kmh Crop_Type Crop_Growth_Stage  Season Irrigation_Type Water_Source  Field_Area_hectare Mulching_Used  Previous_Irrigation_mm Region
+0  630000      Silt     6.36          26.19            0.59                     2.81          17.83     30.24      1533.38            5.40            3.00     Maize            Sowing    Rabi           Canal        River               13.59           Yes                   47.48   West
+1  630001      Clay     5.87           9.88            1.18                     3.26          21.18     78.07       576.05            7.22           15.88    Cotton            Sowing    Rabi            Drip    Reservoir                6.12           Yes                   56.43  South
+2  630002     Sandy     6.22          26.55            0.96                     0.85          26.87     60.35       545.30            9.43            2.63     Wheat            Sowing  Kharif       Sprinkler    Reservoir                3.11           Yes                   20.00   East
+                            count unique        top    freq         mean           std       min        25%       50%        75%       max
+id                       270000.0    NaN        NaN     NaN     764999.5  77942.430678  630000.0  697499.75  764999.5  832499.25  899999.0
+Soil_Type                  270000      4      Sandy   71293          NaN           NaN       NaN        NaN       NaN        NaN       NaN
+Soil_pH                  270000.0    NaN        NaN     NaN     6.480929      0.922187       4.8       5.68      6.44       7.26       8.2
+Soil_Moisture            270000.0    NaN        NaN     NaN    37.307614     16.375273      8.01      23.34     37.77       51.2     64.99
+Organic_Carbon           270000.0    NaN        NaN     NaN     0.922279      0.365757       0.3       0.61       0.9       1.22       1.6
+Electrical_Conductivity  270000.0    NaN        NaN     NaN     1.745251      0.951329       0.1       0.93      1.74       2.58       3.5
+Temperature_C            270000.0    NaN        NaN     NaN    27.001666      8.630706     12.01       19.5     26.96      34.53      42.0
+Humidity                 270000.0    NaN        NaN     NaN    61.511319     19.690278      25.0      45.31     61.62      79.09     94.99
+Rainfall_mm              270000.0    NaN        NaN     NaN  1464.525885    612.521709      1.64      956.1   1476.03    2055.75   2499.69
+Sunlight_Hours           270000.0    NaN        NaN     NaN     7.513277      2.002661       4.0       5.76      7.59       9.25      11.0
+Wind_Speed_kmh           270000.0    NaN        NaN     NaN    10.386531      5.683215       0.5       5.32     10.52      15.43      20.0
+Crop_Type                  270000      6  Sugarcane   46110          NaN           NaN       NaN        NaN       NaN        NaN       NaN
+Crop_Growth_Stage          270000      4    Harvest   71992          NaN           NaN       NaN        NaN       NaN        NaN       NaN
+Season                     270000      3     Kharif   92893          NaN           NaN       NaN        NaN       NaN        NaN       NaN
+Irrigation_Type            270000      4      Canal   69663          NaN           NaN       NaN        NaN       NaN        NaN       NaN
+Water_Source               270000      4  Reservoir   69928          NaN           NaN       NaN        NaN       NaN        NaN       NaN
+Field_Area_hectare       270000.0    NaN        NaN     NaN     7.508192      4.218736       0.3       3.88      7.36      11.14      15.0
+Mulching_Used              270000      2         No  136183          NaN           NaN       NaN        NaN       NaN        NaN       NaN
+Previous_Irrigation_mm   270000.0    NaN        NaN     NaN    62.356021     34.225278      0.02      33.19     61.22      92.72    119.99
+Region                     270000      5      South   57795          NaN           NaN       NaN        NaN       NaN        NaN       NaN
+Soil_Type values: ['Clay', 'Loamy', 'Sandy', 'Silt']
+Crop_Type values: ['Cotton', 'Maize', 'Potato', 'Rice', 'Sugarcane', 'Wheat']
+Crop_Growth_Stage values: ['Flowering', 'Harvest', 'Sowing', 'Vegetative']
+Season values: ['Kharif', 'Rabi', 'Zaid']
+Irrigation_Type values: ['Canal', 'Drip', 'Rainfed', 'Sprinkler']
+Water_Source values: ['Groundwater', 'Rainwater', 'Reservoir', 'River']
+Mulching_Used values: ['No', 'Yes']
+Region values: ['Central', 'East', 'North', 'South', 'West']
+
+--- Data/Irrigation Prediction Dataset/train.csv ---
+shape: (630000, 21)
+id                           int64
+Soil_Type                      str
+Soil_pH                    float64
+Soil_Moisture              float64
+Organic_Carbon             float64
+Electrical_Conductivity    float64
+Temperature_C              float64
+Humidity                   float64
+Rainfall_mm                float64
+Sunlight_Hours             float64
+Wind_Speed_kmh             float64
+Crop_Type                      str
+Crop_Growth_Stage              str
+Season                         str
+Irrigation_Type                str
+Water_Source                   str
+Field_Area_hectare         float64
+Mulching_Used                  str
+Previous_Irrigation_mm     float64
+Region                         str
+Irrigation_Need                str
+   id Soil_Type  Soil_pH  Soil_Moisture  Organic_Carbon  Electrical_Conductivity  Temperature_C  Humidity  Rainfall_mm  Sunlight_Hours  Wind_Speed_kmh  Crop_Type Crop_Growth_Stage  Season Irrigation_Type Water_Source  Field_Area_hectare Mulching_Used  Previous_Irrigation_mm Region Irrigation_Need
+0   0     Loamy     4.92          32.58            1.01                     3.05          15.01     50.61       725.99            5.90           16.79  Sugarcane            Sowing    Zaid            Drip    Rainwater                0.82            No                  112.16   East             Low
+1   1      Clay     7.08          56.61            0.44                     2.00          22.92     67.86       985.66            6.98            3.39      Wheat        Vegetative  Kharif         Rainfed        River                5.27           Yes                   47.16  South             Low
+2   2      Clay     5.69          27.71            0.81                     2.83          26.97     92.22      2201.70            6.05            3.85       Rice        Vegetative  Kharif       Sprinkler    Reservoir                8.24           Yes                  110.38  North             Low
+                            count unique        top    freq         mean            std   min        25%       50%        75%       max
+id                       630000.0    NaN        NaN     NaN     314999.5  181865.479132   0.0  157499.75  314999.5  472499.25  629999.0
+Soil_Type                  630000      4      Sandy  166509          NaN            NaN   NaN        NaN       NaN        NaN       NaN
+Soil_pH                  630000.0    NaN        NaN     NaN     6.482497       0.922504   4.8       5.69      6.44       7.27       8.2
+Soil_Moisture            630000.0    NaN        NaN     NaN    37.304482      16.377082   8.0      23.34     37.75      51.27     64.99
+Organic_Carbon           630000.0    NaN        NaN     NaN     0.922858       0.365808   0.3       0.61      0.91       1.22       1.6
+Electrical_Conductivity  630000.0    NaN        NaN     NaN     1.744605       0.952321   0.1       0.93      1.74       2.58       3.5
+Temperature_C            630000.0    NaN        NaN     NaN    26.998166       8.623621  12.0    19.5175     26.96      34.54      42.0
+Humidity                 630000.0    NaN        NaN     NaN     61.56318      19.708152  25.0      45.39     61.65      79.12     94.99
+Rainfall_mm              630000.0    NaN        NaN     NaN  1462.207566     612.989738  0.38     954.57   1467.16    2054.28   2499.69
+Sunlight_Hours           630000.0    NaN        NaN     NaN     7.513382       1.999322   4.0       5.76      7.58       9.25      11.0
+Wind_Speed_kmh           630000.0    NaN        NaN     NaN    10.375394       5.689458   0.5       5.28     10.48      15.43      20.0
+Crop_Type                  630000      6  Sugarcane  108910          NaN            NaN   NaN        NaN       NaN        NaN       NaN
+Crop_Growth_Stage          630000      4    Harvest  167689          NaN            NaN   NaN        NaN       NaN        NaN       NaN
+Season                     630000      3     Kharif  216561          NaN            NaN   NaN        NaN       NaN        NaN       NaN
+Irrigation_Type            630000      4      Canal  161901          NaN            NaN   NaN        NaN       NaN        NaN       NaN
+Water_Source               630000      4  Reservoir  162994          NaN            NaN   NaN        NaN       NaN        NaN       NaN
+Field_Area_hectare       630000.0    NaN        NaN     NaN     7.517745       4.218124   0.3       3.88      7.38      11.14      15.0
+Mulching_Used              630000      2         No  316453          NaN            NaN   NaN        NaN       NaN        NaN       NaN
+Previous_Irrigation_mm   630000.0    NaN        NaN     NaN    62.318177      34.246939  0.02      33.14     61.15      92.69    119.99
+Region                     630000      5      South  134809          NaN            NaN   NaN        NaN       NaN        NaN       NaN
+Irrigation_Need            630000      3        Low  369917          NaN            NaN   NaN        NaN       NaN        NaN       NaN
+Soil_Type values: ['Clay', 'Loamy', 'Sandy', 'Silt']
+Crop_Type values: ['Cotton', 'Maize', 'Potato', 'Rice', 'Sugarcane', 'Wheat']
+Crop_Growth_Stage values: ['Flowering', 'Harvest', 'Sowing', 'Vegetative']
+Season values: ['Kharif', 'Rabi', 'Zaid']
+Irrigation_Type values: ['Canal', 'Drip', 'Rainfed', 'Sprinkler']
+Water_Source values: ['Groundwater', 'Rainwater', 'Reservoir', 'River']
+Mulching_Used values: ['No', 'Yes']
+Region values: ['Central', 'East', 'North', 'South', 'West']
+Irrigation_Need values: ['High', 'Low', 'Medium']
+
+=== CODE AND NOTEBOOKS ===
+
+--- .pytest_cache/README.md ---
+# pytest cache directory #
+
+This directory contains data from the pytest's cache plugin,
+which provides the `--lf` and `--ff` options, as well as the `cache` fixture.
+
+**Do not** commit this to version control.
+
+See [the docs](https://docs.pytest.org/en/stable/how-to/cache.html) for more information.
+
+
+--- .vscode/settings.json ---
+{
+    "python.terminal.useEnvFile": true
+}
+
+--- Notebooks/crop_recommendation_prediction.ipynb ---
+# [cell 2]
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, classification_report, f1_score, confusion_matrix, ConfusionMatrixDisplay
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import cross_val_score, StratifiedKFold
+import joblib
+import os
+# [cell 4]
+df = pd.read_csv('E:/Projects/AgriMind-AI/Data/Crop Recommendation Dataset/Crop_recommendation.csv')
+# [cell 6]
+df.head()
+# output:     N   P   K  temperature   humidity        ph    rainfall label
+0  90  42  43    20.879744  82.002744  6.502985  202.935536  rice
+1  85  58  41    21.770462  80.319644  7.038096  226.655537  rice
+2  60  55  44    23.004459  82.320763  7.840207  263.964248  rice
+3  74  35  40    26.491096  80.158363  6.980401  242.864034  rice
+4  78  42  42    20.130175  81.604873  7.628473  262.717340  rice
+# [cell 7]
+df.shape
+# output: (2200, 8)
+# [cell 8]
+df.describe()
+# output:                  N            P            K  temperature     humidity  \
+count  2200.000000  2200.000000  2200.000000  2200.000000  2200.000000   
+mean     50.551818    53.362727    48.149091    25.616244    71.481779   
+std      36.917334    32.985883    50.647931     5.063749    22.263812   
+min       0.000000     5.000000     5.000000     8.825675    14.258040   
+25%      21.000000    28.000000    20.000000    22.769375    60.261953   
+50%      37.000000    51.000000    32.000000    25.598693    80.473146   
+75%      84.250000    68.000000    49.000000    28.561654    89.948771   
+max     140.000000   145.000000   205.000000    43.675493    99.981876   
+
+                ph     rainfall  
+count  2200.000000  2200.000000  
+mean      6.469480   103.463655  
+std       0.773938    54.958389  
+min       3.504752    20.211267  
+25%       5.971693    64.551686  
+50%       6.425045    94.867624  
+75%       6.923643   124.267508  
+max       9.935091   298.560117  
+# [cell 9]
+df.info()
+# output: <class 'pandas.DataFrame'>
+RangeIndex: 2200 entries, 0 to 2199
+Data columns (total 8 columns):
+ #   Column       Non-Null Count  Dtype  
+---  ------       --------------  -----  
+ 0   N            2200 non-null   int64  
+ 1   P            2200 non-null   int64  
+ 2   K            2200 non-null   int64  
+ 3   temperature  2200 non-null   float64
+ 4   humidity     2200 non-null   float64
+ 5   ph           2200 non-null   float64
+ 6   rainfall     2200 non-null   float64
+ 7   label        2200 non-null   str    
+dtypes: float64(4), int64(3), str(1)
+memory usage: 137.6 KB
+
+# [cell 11]
+df.isnull().sum()
+# output: N              0
+P              0
+K              0
+temperature    0
+humidity       0
+ph             0
+rainfall       0
+label          0
+dtype: int64
+# [cell 12]
+df.duplicated().sum()
+# output: np.int64(0)
+# [cell 14]
+df['label'].value_counts()
+# output: label
+rice           100
+maize          100
+chickpea       100
+kidneybeans    100
+pigeonpeas     100
+mothbeans      100
+mungbean       100
+blackgram      100
+lentil         100
+pomegranate    100
+banana         100
+mango          100
+grapes         100
+watermelon     100
+muskmelon      100
+apple          100
+orange         100
+papaya         100
+coconut        100
+cotton         100
+jute           100
+coffee         100
+Name: count, dtype: int64
+# [cell 15]
+df['label'].unique()
+# output: <StringArray>
+[       'rice',       'maize',    'chickpea', 'kidneybeans',  'pigeonpeas',
+   'mothbeans',    'mungbean',   'blackgram',      'lentil', 'pomegranate',
+      'banana',       'mango',      'grapes',  'watermelon',   'muskmelon',
+       'apple',      'orange',      'papaya',     'coconut',      'cotton',
+        'jute',      'coffee']
+Length: 22, dtype: str
+# [cell 16]
+plt.figure(figsize=(12, 6))
+
+sns.countplot(data=df, x="label", hue="label", legend=False)
+
+plt.xticks(rotation=90)
+plt.title("Crop Distribution")
+plt.xlabel("Crop")
+plt.ylabel("Count")
+
+plt.tight_layout()
+plt.show()
+# output: <Figure size 1200x600 with 1 Axes>
+# [cell 18]
+numerical_features = df.select_dtypes(include="number").columns
+
+df[numerical_features].hist(
+    figsize=(14, 10),
+    bins=20,
+    edgecolor="black"
+)
+
+plt.suptitle("Distribution of Numerical Features", fontsize=16)
+plt.tight_layout()
+plt.show()
+# output: <Figure size 1400x1000 with 9 Axes>
+# [cell 20]
+numerical_features = df.select_dtypes(include="number").columns
+
+plt.figure(figsize=(14, 8))
+
+for i, col in enumerate(numerical_features, 1):
+    plt.subplot(3, 3, i)
+    sns.boxplot(y=df[col])
+    plt.title(col)
+
+plt.tight_layout()
+plt.show()
+# output: <Figure size 1400x800 with 7 Axes>
+# [cell 21]
+for col in numerical_features:
+    Q1 = df[col].quantile(0.25)
+    Q3 = df[col].quantile(0.75)
+
+    IQR = Q3 - Q1
+
+    lower_bound = Q1 - 1.5 * IQR
+    upper_bound = Q3 + 1.5 * IQR
+
+    outliers = df[
+        (df[col] < lower_bound) |
+        (df[col] > upper_bound)
+    ]
+
+    print(f"{col}: {len(outliers)} outliers")
+# output: N: 0 outliers
+P: 138 outliers
+K: 200 outliers
+temperature: 86 outliers
+humidity: 30 outliers
+ph: 57 outliers
+rainfall: 100 outliers
+
+# [cell 23]
+df.describe().T
+# output:               count        mean        std        min        25%        50%  \
+N            2200.0   50.551818  36.917334   0.000000  21.000000  37.000000   
+P            2200.0   53.362727  32.985883   5.000000  28.000000  51.000000   
+K            2200.0   48.149091  50.647931   5.000000  20.000000  32.000000   
+temperature  2200.0   25.616244   5.063749   8.825675  22.769375  25.598693   
+humidity     2200.0   71.481779  22.263812  14.258040  60.261953  80.473146   
+ph           2200.0    6.469480   0.773938   3.504752   5.971693   6.425045   
+rainfall     2200.0  103.463655  54.958389  20.211267  64.551686  94.867624   
+
+                    75%         max  
+N             84.250000  140.000000  
+P             68.000000  145.000000  
+K             49.000000  205.000000  
+temperature   28.561654   43.675493  
+humidity      89.948771   99.981876  
+ph             6.923643    9.935091  
+rainfall     124.267508  298.560117  
+# [cell 24]
+df.groupby("label")[
+    ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]
+].mean().round(2)
+# output:                   N       P       K  temperature  humidity    ph  rainfall
+label                                                                     
+apple         20.80  134.22  199.89        22.63     92.33  5.93    112.65
+banana       100.23   82.01   50.05        27.38     80.36  5.98    104.63
+blackgram     40.02   67.47   19.24        29.97     65.12  7.13     67.88
+chickpea      40.09   67.79   79.92        18.87     16.86  7.34     80.06
+coconut       21.98   16.93   30.59        27.41     94.84  5.98    175.69
+coffee       101.20   28.74   29.94        25.54     58.87  6.79    158.07
+cotton       117.77   46.24   19.56        23.99     79.84  6.91     80.40
+grapes        23.18  132.53  200.11        23.85     81.88  6.03     69.61
+jute          78.40   46.86   39.99        24.96     79.64  6.73    174.79
+kidneybeans   20.75   67.54   20.05        20.12     21.61  5.75    105.92
+lentil        18.77   68.36   19.41        24.51     64.80  6.93     45.68
+maize         77.76   48.
+# [cell 27]
+plt.figure(figsize=(10, 8))
+
+correlation = df.select_dtypes(include="number").corr()
+
+sns.heatmap(
+    correlation,
+    annot=True,
+    cmap="coolwarm",
+    fmt=".2f"
+)
+
+plt.title("Correlation Matrix of Numerical Features")
+plt.tight_layout()
+plt.show()
+# output: <Figure size 1000x800 with 2 Axes>
+# [cell 29]
+features = [
+    "N", "P", "K",
+    "temperature", "humidity",
+    "ph", "rainfall"
+]
+
+for col in features:
+    plt.figure(figsize=(14, 5))
+
+    sns.boxplot(data=df, x="label", y=col)
+
+    plt.title(f"{col} Distribution Across Crops")
+    plt.xticks(rotation=90)
+    plt.tight_layout()
+    plt.show()
+# output: <Figure size 1400x500 with 1 Axes>
+# output: <Figure size 1400x500 with 1 Axes>
+# output: <Figure size 1400x500 with 1 Axes>
+# output: <Figure size 1400x500 with 1 Axes>
+# output: <Figure size 1400x500 with 1 Axes>
+# output: <Figure size 1400x500 with 1 Axes>
+# output: <Figure size 1400x500 with 1 Axes>
+# [cell 31]
+plt.figure(figsize=(10, 6))
+
+sns.scatterplot(
+    data=df,
+    x="P",
+    y="K",
+    hue="label",
+    palette="tab20",
+    legend=False
+)
+
+plt.title("Phosphorus vs Potassium by Crop")
+plt.xlabel("Phosphorus (P)")
+plt.ylabel("Potassium (K)")
+
+plt.tight_layout()
+plt.show()
+# output: <Figure size 1000x600 with 1 Axes>
+# [cell 34]
+X = df.drop("label", axis=1)
+y = df["label"]
+
+print("Features shape:", X.shape)
+print("Target shape:", y.shape)
+# output: Features shape: (2200, 7)
+Target shape: (2200,)
+
+# [cell 36]
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+# [cell 37]
+print("X_train:", X_train.shape)
+print("X_test:", X_test.shape)
+print("y_train:", y_train.shape)
+print("y_test:", y_test.shape)
+# output: X_train: (1760, 7)
+X_test: (440, 7)
+y_train: (1760,)
+y_test: (440,)
+
+# [cell 40]
+dt_model = DecisionTreeClassifier(random_state=42)
+
+dt_model.fit(X_train, y_train)
+
+y_pred = dt_model.predict(X_test)
+
+# Evaluate the model
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print(classification_report(y_test, y_pred))
+# output: Accuracy: 0.9795454545454545
+              precision    recall  f1-score   support
+
+       apple       1.00      1.00      1.00        20
+      banana       1.00      1.00      1.00        20
+   blackgram       1.00      0.80      0.89        20
+    chickpea       1.00      1.00      1.00        20
+     coconut       1.00      1.00      1.00        20
+      coffee       1.00      1.00      1.00        20
+      cotton       1.00      1.00      1.00        20
+      grapes       1.00      1.00      1.00        20
+        jute       0.95      0.95      0.95        20
+ kidneybeans       1.00      1.00      1.00        20
+      lentil       0.86      0.90      0.88        20
+       maize       0.95      1.00      0.98        20
+       mango       1.00      1.00      1.00        20
+   mothbeans       0.86      0.95      0.90        20
+    mungbean       1.00      1.00      1.00        20
+   muskmelon       1.00      1.00      1.00        20
+      orange       1.00      1.00      1.00        2
+# [cell 42]
+rf_model = RandomForestClassifier(
+    n_estimators=100,
+    random_state=42
+)
+
+rf_model.fit(X_train, y_train)
+
+y_pred_rf = rf_model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, y_pred_rf))
+print(classification_report(y_test, y_pred_rf))
+# output: Accuracy: 0.9954545454545455
+              precision    recall  f1-score   support
+
+       apple       1.00      1.00      1.00        20
+      banana       1.00      1.00      1.00        20
+   blackgram       1.00      0.95      0.97        20
+    chickpea       1.00      1.00      1.00        20
+     coconut       1.00      1.00      1.00        20
+      coffee       1.00      1.00      1.00        20
+      cotton       1.00      1.00      1.00        20
+      grapes       1.00      1.00      1.00        20
+        jute       0.95      1.00      0.98        20
+ kidneybeans       1.00      1.00      1.00        20
+      lentil       1.00      1.00      1.00        20
+       maize       0.95      1.00      0.98        20
+       mango       1.00      1.00      1.00        20
+   mothbeans       1.00      1.00      1.00        20
+    mungbean       1.00      1.00      1.00        20
+   muskmelon       1.00      1.00      1.00        20
+      orange       1.00      1.00      1.00        2
+# [cell 44]
+results = pd.DataFrame({
+    "Model": ["Decision Tree", "Random Forest"],
+    "Accuracy": [
+        accuracy_score(y_test, y_pred),
+        accuracy_score(y_test, y_pred_rf)
+    ],
+    "Macro F1": [
+        f1_score(y_test, y_pred, average="macro"),
+        f1_score(y_test, y_pred_rf, average="macro")
+    ]
+})
+
+results = results.sort_values(by="Accuracy", ascending=False)
+results
+# output:            Model  Accuracy  Macro F1
+1  Random Forest  0.995455  0.995452
+0  Decision Tree  0.979545  0.979423
+# [cell 45]
+results.plot(
+    x="Model",
+    y="Accuracy",
+    kind="bar",
+    legend=False,
+    ylim=(0.90, 1.01),
+    title="Model Accuracy Comparison",
+    ylabel="Accuracy",
+    rot=0
+)
+
+plt.tight_layout()
+plt.show()
+# output: <Figure size 640x480 with 1 Axes>
+# [cell 47]
+cv = StratifiedKFold(
+    n_splits=5,
+    shuffle=True,
+    random_state=42
+)
+
+cv_scores = cross_val_score(
+    rf_model,
+    X_train,
+    y_train,
+    cv=cv,
+    scoring="accuracy"
+)
+
+print("Cross-Validation Scores:", cv_scores)
+print("Mean Accuracy:", cv_scores.mean())
+print("Standard Deviation:", cv_scores.std())
+# output: Cross-Validation Scores: [1.         0.99715909 0.98295455 0.99147727 0.99715909]
+Mean Accuracy: 0.99375
+Standard Deviation: 0.006066521734108723
+
+# [cell 50]
+y_pred_rf = rf_model.predict(X_test)
+
+cm = confusion_matrix(
+    y_test,
+    y_pred_rf,
+    labels=rf_model.classes_
+)
+
+disp = ConfusionMatrixDisplay(
+    confusion_matrix=cm,
+    display_labels=rf_model.classes_
+)
+
+fig, ax = plt.subplots(figsize=(16, 16))
+disp.plot(ax=ax, xticks_rotation=90, colorbar=False)
+plt.title("Random Forest - Confusion Matrix")
+plt.tight_layout()
+plt.show()
+# output: <Figure size 1600x1600 with 1 Axes>
+# [cell 51]
+cm
+# output: array([[20,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+         0,  0,  0,  0,  0,  0],
+       [ 0, 20,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+         0,  0,  0,  0,  0,  0],
+       [ 0,  0, 19,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  0,  0,  0,
+         0,  0,  0,  0,  0,  0],
+       [ 0,  0,  0, 20,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+         0,  0,  0,  0,  0,  0],
+       [ 0,  0,  0,  0, 20,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+         0,  0,  0,  0,  0,  0],
+       [ 0,  0,  0,  0,  0, 20,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+         0,  0,  0,  0,  0,  0],
+       [ 0,  0,  0,  0,  0,  0, 20,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+         0,  0,  0,  0,  0,  0],
+       [ 0,  0,  0,  0,  0,  0,  0, 20,  0,  0,  0,  0,  0,  0,  0,  0,
+         0,  0,  0,  0,  0,  0],
+       [ 0,  0,  0,  0,  0,  0,  0,  0, 20,  0,  0,  0,  0,  0,  0,  0,
+         0,  0,  0,  0,  0,  0],
+       [ 0,  0,  0,  0,  0,  0,  0,  0,  0, 20,  0,  0,
+# [cell 53]
+misclassified = X_test[y_test != y_pred_rf].copy()
+
+misclassified["Actual"] = y_test[y_test != y_pred_rf]
+misclassified["Predicted"] = y_pred_rf[y_test != y_pred_rf]
+
+misclassified
+# output:       N   P   K  temperature   humidity        ph    rainfall     Actual  \
+789  60  59  22    31.868473  66.742175  7.191523   74.222386  blackgram   
+83   67  43  39    26.043720  84.969072  5.999969  186.753677       rice   
+
+    Predicted  
+789     maize  
+83       jute  
+# [cell 56]
+os.makedirs("../Models", exist_ok=True)
+
+joblib.dump(
+    rf_model,
+    "../Models/crop_recommendation_model.pkl"
+)
+
+print("Model saved successfully!")
+# output: Model saved successfully!
+
+# [cell 58]
+loaded_model = joblib.load(
+    "../Models/crop_recommendation_model.pkl"
+)
+
+sample = pd.DataFrame([{
+    "N": 90,
+    "P": 42,
+    "K": 43,
+    "temperature": 25,
+    "humidity": 80,
+    "ph": 6.5,
+    "rainfall": 200
+}])
+
+prediction = loaded_model.predict(sample)
+
+print("Recommended Crop:", prediction[0])
+# output: Recommended Crop: rice
+
+# [cell 59]
+from sklearn.metrics import classification_report
+from sklearn.model_selection import cross_val_score
+
+train_score = rf_model.score(X_train, y_train)
+test_score = rf_model.score(X_test, y_test)
+
+cv_scores = cross_val_score(
+    rf_model,
+    X_train,
+    y_train,
+    cv=5,
+    scoring='accuracy'
+)
+
+print("Train Accuracy:", train_score)
+print("Test Accuracy:", test_score)
+print("CV Mean:", cv_scores.mean())
+print("CV Std:", cv_scores.std())
+# output: Train Accuracy: 1.0
+Test Accuracy: 0.9954545454545455
+CV Mean: 0.9931818181818182
+CV Std: 0.004251883394061294
+
+# [cell 60]
+
+
+--- Notebooks/Crop_Yield_prediction.ipynb ---
+# [cell 0]
+import pandas as pd
+
+
+# [cell 1]
+df = pd.read_csv("E:/Projects/AgriMind-AI/Data/crop Yeild prediction dataset/crop_yield_train.csv")
+df
+# output:         id   soil_ph  soil_moisture  avg_temperature  total_rainfall  \
+0        0  7.831719      37.192725        32.270297      145.627849   
+1        1  6.685905      23.715684        25.852201      599.005355   
+2        2  8.338307      20.481400        18.202587      333.247698   
+3        3  7.214680      42.446504        13.758647      523.610747   
+4        4  5.129093      16.614817        14.444958     1005.931705   
+...    ...       ...            ...              ...             ...   
+4795  4795  5.875831      17.025059        15.661515      878.536336   
+4796  4796  7.303234      16.138273        27.927987      273.478409   
+4797  4797  6.833229      38.105084        24.207628      575.764272   
+4798  4798  5.057801      10.438546        28.840547      946.630937   
+4799  4799  7.602110      12.876269        18.356159      402.219536   
+
+      fertilizer_amount  pesticide_usage  sunlight_hours  nitrogen_content  \
+0            124.830027        11.132490     1911.116978 
+# [cell 2]
+df.shape
+# output: (4800, 18)
+# [cell 3]
+df.head()
+# output:    id   soil_ph  soil_moisture  avg_temperature  total_rainfall  \
+0   0  7.831719      37.192725        32.270297      145.627849   
+1   1  6.685905      23.715684        25.852201      599.005355   
+2   2  8.338307      20.481400        18.202587      333.247698   
+3   3  7.214680      42.446504        13.758647      523.610747   
+4   4  5.129093      16.614817        14.444958     1005.931705   
+
+   fertilizer_amount  pesticide_usage  sunlight_hours  nitrogen_content  \
+0         124.830027        11.132490     1911.116978          1.445159   
+1         120.168428        11.846171     2011.488102          0.525983   
+2         270.799112        10.588497     1929.725597          2.996184   
+3          99.013588         1.222238     2231.228584          2.680929   
+4         169.955045         6.350100     2826.831668          1.298629   
+
+   phosphorus_content  potassium_content  irrigation_frequency crop_type  \
+0            0.698938           1.074339                     3   Soybe
+# [cell 4]
+df.info()
+# output: <class 'pandas.DataFrame'>
+RangeIndex: 4800 entries, 0 to 4799
+Data columns (total 18 columns):
+ #   Column                Non-Null Count  Dtype  
+---  ------                --------------  -----  
+ 0   id                    4800 non-null   int64  
+ 1   soil_ph               4800 non-null   float64
+ 2   soil_moisture         4800 non-null   float64
+ 3   avg_temperature       4800 non-null   float64
+ 4   total_rainfall        4800 non-null   float64
+ 5   fertilizer_amount     4800 non-null   float64
+ 6   pesticide_usage       4800 non-null   float64
+ 7   sunlight_hours        4800 non-null   float64
+ 8   nitrogen_content      4800 non-null   float64
+ 9   phosphorus_content    4800 non-null   float64
+ 10  potassium_content     4800 non-null   float64
+ 11  irrigation_frequency  4800 non-null   int64  
+ 12  crop_type             4800 non-null   str    
+ 13  region                4800 non-null   str    
+ 14  season                4800 non-null   str    
+ 15  harvest_date          4800 non-n
+# [cell 5]
+df.describe()
+# output:                 id      soil_ph  soil_moisture  avg_temperature  \
+count  4800.000000  4800.000000    4800.000000      4800.000000   
+mean   2399.500000     6.488921      29.773509        22.611837   
+std    1385.784976     1.157450      11.450575         7.216816   
+min       0.000000     4.500123      10.006310        10.006311   
+25%    1199.750000     5.486213      19.946112        16.366475   
+50%    2399.500000     6.498052      29.458503        22.751940   
+75%    3599.250000     7.469106      39.664469        28.930034   
+max    4799.000000     8.498871      49.986928        34.995129   
+
+       total_rainfall  fertilizer_amount  pesticide_usage  sunlight_hours  \
+count     4800.000000        4800.000000      4800.000000     4800.000000   
+mean       664.899520         174.118162         7.503675     1998.422659   
+std        317.139245          71.013714         4.321436      580.119404   
+min        100.052936          50.048716         0.000083     1001.189516   
+25%        
+# [cell 6]
+df.duplicated().sum()
+# output: np.int64(0)
+# [cell 7]
+df.drop('id', axis=1, inplace=True)
+# [cell 8]
+df.head()
+# output:     soil_ph  soil_moisture  avg_temperature  total_rainfall  \
+0  7.831719      37.192725        32.270297      145.627849   
+1  6.685905      23.715684        25.852201      599.005355   
+2  8.338307      20.481400        18.202587      333.247698   
+3  7.214680      42.446504        13.758647      523.610747   
+4  5.129093      16.614817        14.444958     1005.931705   
+
+   fertilizer_amount  pesticide_usage  sunlight_hours  nitrogen_content  \
+0         124.830027        11.132490     1911.116978          1.445159   
+1         120.168428        11.846171     2011.488102          0.525983   
+2         270.799112        10.588497     1929.725597          2.996184   
+3          99.013588         1.222238     2231.228584          2.680929   
+4         169.955045         6.350100     2826.831668          1.298629   
+
+   phosphorus_content  potassium_content  irrigation_frequency crop_type  \
+0            0.698938           1.074339                     3   Soybean   
+1            1.137
+# [cell 9]
+df.shape
+# output: (4800, 17)
+# [cell 10]
+df.crop_type.value_counts()
+# output: crop_type
+Wheat      986
+Barley     982
+Corn       968
+Rice       948
+Soybean    916
+Name: count, dtype: int64
+# [cell 11]
+numeric_cols = df.select_dtypes(include='number').columns
+
+skewness = df[numeric_cols].skew().sort_values()
+
+print(skewness)
+# output: yield_tpha             -0.091105
+potassium_content      -0.040796
+total_rainfall         -0.039445
+avg_temperature        -0.029666
+phosphorus_content     -0.020868
+irrigation_frequency   -0.015114
+pesticide_usage        -0.005589
+soil_ph                 0.000402
+fertilizer_amount       0.007153
+nitrogen_content        0.015668
+sunlight_hours          0.020377
+soil_moisture           0.034486
+dtype: float64
+
+# [cell 12]
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+numeric_cols = df.select_dtypes(include='number').columns
+
+for col in numeric_cols:
+    fig, ax = plt.subplots(1, 2, figsize=(12, 4))
+
+    sns.histplot(data=df, x=col, kde=True, ax=ax[0])
+    ax[0].set_title(f'Distribution of {col}')
+
+    sns.boxplot(data=df, x=col, ax=ax[1])
+    ax[1].set_title(f'Boxplot of {col}')
+
+    plt.tight_layout()
+    plt.show()
+# output: <Figure size 1200x400 with 2 Axes>
+# output: <Figure size 1200x400 with 2 Axes>
+# output: <Figure size 1200x400 with 2 Axes>
+# output: <Figure size 1200x400 with 2 Axes>
+# output: <Figure size 1200x400 with 2 Axes>
+# output: <Figure size 1200x400 with 2 Axes>
+# output: <Figure size 1200x400 with 2 Axes>
+# output: <Figure size 1200x400 with 2 Axes>
+# output: <Figure size 1200x400 with 2 Axes>
+# output: <Figure size 1200x400 with 2 Axes>
+# output: <Figure size 1200x400 with 2 Axes>
+# output: <Figure size 1200x400 with 2 Axes>
+# [cell 13]
+Q1 = df.select_dtypes(include='number').quantile(0.25)
+Q3 = df.select_dtypes(include='number').quantile(0.75)
+
+IQR = Q3 - Q1
+
+outliers = ((df.select_dtypes(include='number') < (Q1 - 1.5 * IQR)) |
+            (df.select_dtypes(include='number') > (Q3 + 1.5 * IQR))).sum()
+
+print(outliers)
+# output: soil_ph                 0
+soil_moisture           0
+avg_temperature         0
+total_rainfall          0
+fertilizer_amount       0
+pesticide_usage         0
+sunlight_hours          0
+nitrogen_content        0
+phosphorus_content      0
+potassium_content       0
+irrigation_frequency    0
+yield_tpha              7
+dtype: int64
+
+# [cell 14]
+Q1 = df['yield_tpha'].quantile(0.25)
+Q3 = df['yield_tpha'].quantile(0.75)
+
+IQR = Q3 - Q1
+
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+
+outliers = df[(df['yield_tpha'] < lower) |
+              (df['yield_tpha'] > upper)]
+
+outliers
+# output:        soil_ph  soil_moisture  avg_temperature  total_rainfall  \
+371   5.699718      12.625120        10.768179      564.333713   
+1786  7.218533      29.721405        32.218193      355.825395   
+1884  6.260610      44.663828        15.171026      828.472302   
+1969  4.641245      42.125324        30.953729      168.444965   
+3016  6.605611      11.571678        14.941195      106.196606   
+3882  6.894634      34.524650        29.341984      888.397261   
+4100  6.200854      34.622105        20.714096      375.551757   
+
+      fertilizer_amount  pesticide_usage  sunlight_hours  nitrogen_content  \
+371           64.041541        12.621310     2523.306636          1.962144   
+1786          51.647541        14.624475     1255.466564          0.582112   
+1884         289.446659         0.494761     2857.519725          0.874232   
+1969          52.800279        14.021419     1500.310824          0.595343   
+3016          81.735633         9.601906     2494.822937          2.593885   
+388
+# [cell 15]
+cat_cols = df.select_dtypes(include='object').columns
+
+for col in cat_cols:
+    print(f"\nColumn: {col}")
+    print("Unique Values:", df[col].nunique())
+    print(df[col].value_counts())
+# output: 
+Column: crop_type
+Unique Values: 5
+crop_type
+Wheat      986
+Barley     982
+Corn       968
+Rice       948
+Soybean    916
+Name: count, dtype: int64
+
+Column: region
+Unique Values: 5
+region
+North      985
+East       981
+Central    974
+West       940
+South      920
+Name: count, dtype: int64
+
+Column: season
+Unique Values: 3
+season
+Spring    1643
+Summer    1612
+Autumn    1545
+Name: count, dtype: int64
+
+Column: harvest_date
+Unique Values: 365
+harvest_date
+2021-05-05    26
+2021-01-13    23
+2021-02-23    22
+2021-02-04    21
+2021-11-11    21
+              ..
+2021-01-04     6
+2021-04-26     6
+2021-08-10     6
+2021-09-15     5
+2021-09-06     2
+Name: count, Length: 365, dtype: int64
+
+Column: field_id
+Unique Values: 498
+field_id
+F0143    20
+F0245    18
+F0251    18
+F0313    18
+F0127    18
+         ..
+F0418     3
+F0165     3
+F0415     3
+F0118     3
+F0166     2
+Name: count, Length: 498, dtype: int64
+
+# output: C:\Users\moham\AppData\Local\Temp\ipykernel_63608\2176083189.py:1: Pandas4Warning: For backward compatibility, 'str' dtypes are included by select_dtypes when 'object' dtype is specified. This behavior is deprecated and will be removed in a future version. Explicitly pass 'str' to `include` to select them, or to `exclude` to remove them and silence this warning.
+See https://pandas.pydata.org/docs/user_guide/migration-3-strings.html#string-migration-select-dtypes for details on how to write code that works with pandas 2 and 3.
+  cat_cols = df.select_dtypes(include='object').columns
+
+# [cell 16]
+df['harvest_date'] = pd.to_datetime(df['harvest_date'])
+# [cell 17]
+df['harvest_month'] = df['harvest_date'].dt.month
+df['harvest_day'] = df['harvest_date'].dt.day
+# [cell 18]
+cat_cols = ['crop_type', 'region', 'season']
+
+fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+
+for i, col in enumerate(cat_cols):
+    sns.countplot(data=df, x=col, ax=axes[i])
+    axes[i].set_title(f'Distribution of {col}')
+    axes[i].tick_params(axis='x', rotation=30)
+
+plt.tight_layout()
+plt.show()
+# output: <Figure size 1800x500 with 3 Axes>
+# [cell 19]
+plt.figure(figsize=(10, 5))
+
+sns.boxplot(data=df, x='crop_type', y='yield_tpha')
+
+plt.title('Crop Type vs Yield')
+plt.show()
+# output: <Figure size 1000x500 with 1 Axes>
+# [cell 20]
+plt.figure(figsize=(10, 5))
+
+sns.boxplot(data=df, x='region', y='yield_tpha')
+
+plt.title('region vs Yield')
+plt.show()
+# output: <Figure size 1000x500 with 1 Axes>
+# [cell 21]
+plt.figure(figsize=(10, 5))
+
+sns.boxplot(data=df, x='season', y='yield_tpha')
+
+plt.title('season vs Yield')
+plt.show()
+# output: <Figure size 1000x500 with 1 Axes>
+# [cell 22]
+df.groupby('crop_type')['yield_tpha'].mean().sort_values(ascending=False)
+# output: crop_type
+Barley     6.284633
+Soybean    6.275141
+Wheat      6.266751
+Rice       6.254912
+Corn       6.251237
+Name: yield_tpha, dtype: float64
+# [cell 23]
+df.groupby('region')['yield_tpha'].mean().sort_values(ascending=False)
+# output: region
+North      6.316106
+East       6.312847
+Central    6.241561
+West       6.230497
+South      6.227386
+Name: yield_tpha, dtype: float64
+# [cell 24]
+df.groupby('season')['yield_tpha'].mean().sort_values(ascending=False)
+# output: season
+Summer    6.286842
+Spring    6.274553
+Autumn    6.236848
+Name: yield_tpha, dtype: float64
+# [cell 25]
+sns.barplot(data=df, x='crop_type', y='yield_tpha')
+plt.title('Average Yield by Crop Type')
+plt.show()
+# output: <Figure size 640x480 with 1 Axes>
+# [cell 26]
+sns.barplot(data=df, x='region', y='yield_tpha')
+plt.title('Average Yield by Region')
+plt.show()
+
+# output: <Figure size 640x480 with 1 Axes>
+# [cell 27]
+sns.barplot(data=df, x='season', y='yield_tpha')
+plt.title('Average Yield by Season')
+plt.show()
+# output: <Figure size 640x480 with 1 Axes>
+# [cell 28]
+from scipy.stats import f_oneway
+
+# Crop Type
+crop_groups = [
+    group['yield_tpha'].values
+    for name, group in df.groupby('crop_type')
+]
+
+# Region
+region_groups = [
+    group['yield_tpha'].values
+    for name, group in df.groupby('region')
+]
+
+# Season
+season_groups = [
+    group['yield_tpha'].values
+    for name, group in df.groupby('season')
+]
+
+print("Crop Type:", f_oneway(*crop_groups))
+print("Region:", f_oneway(*region_groups))
+print("Season:", f_oneway(*season_groups))
+# output: Crop Type: F_onewayResult(statistic=np.float64(0.13987868056673736), pvalue=np.float64(0.9674456345012308))
+Region: F_onewayResult(statistic=np.float64(1.4608172607716157), pvalue=np.float64(0.21134689693300165))
+Season: F_onewayResult(statistic=np.float64(0.802048072230633), pvalue=np.float64(0.448469770358856))
+
+# [cell 29]
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Select numerical columns
+numeric_df = df.select_dtypes(include='number')
+
+# Calculate correlation
+corr = numeric_df.corr()
+
+# Plot heatmap
+plt.figure(figsize=(12, 8))
+sns.heatmap(
+    corr,
+    annot=True,
+    cmap='coolwarm',
+    fmt='.2f',
+    linewidths=0.5
+)
+
+plt.title('Correlation Heatmap')
+plt.show()
+# output: <Figure size 1200x800 with 2 Axes>
+# [cell 30]
+plt.figure(figsize=(15, 4))
+
+features = [
+    'fertilizer_amount',
+    'pesticide_usage',
+    'total_rainfall'
+]
+
+for i, col in enumerate(features):
+    plt.subplot(1, 3, i+1)
+    sns.scatterplot(data=df, x=col, y='yield_tpha')
+    plt.title(f'{col} vs Yield')
+
+plt.tight_layout()
+plt.show()
+# output: <Figure size 1500x400 with 3 Axes>
+# [cell 31]
+df.info()
+
+# output: <class 'pandas.DataFrame'>
+RangeIndex: 4800 entries, 0 to 4799
+Data columns (total 19 columns):
+ #   Column                Non-Null Count  Dtype         
+---  ------                --------------  -----         
+ 0   soil_ph               4800 non-null   float64       
+ 1   soil_moisture         4800 non-null   float64       
+ 2   avg_temperature       4800 non-null   float64       
+ 3   total_rainfall        4800 non-null   float64       
+ 4   fertilizer_amount     4800 non-null   float64       
+ 5   pesticide_usage       4800 non-null   float64       
+ 6   sunlight_hours        4800 non-null   float64       
+ 7   nitrogen_content      4800 non-null   float64       
+ 8   phosphorus_content    4800 non-null   float64       
+ 9   potassium_content     4800 non-null   float64       
+ 10  irrigation_frequency  4800 non-null   int64         
+ 11  crop_type             4800 non-null   str           
+ 12  region                4800 non-null   str           
+ 13  season                4800 no
+# [cell 32]
+df.head()
+# output:     soil_ph  soil_moisture  avg_temperature  total_rainfall  \
+0  7.831719      37.192725        32.270297      145.627849   
+1  6.685905      23.715684        25.852201      599.005355   
+2  8.338307      20.481400        18.202587      333.247698   
+3  7.214680      42.446504        13.758647      523.610747   
+4  5.129093      16.614817        14.444958     1005.931705   
+
+   fertilizer_amount  pesticide_usage  sunlight_hours  nitrogen_content  \
+0         124.830027        11.132490     1911.116978          1.445159   
+1         120.168428        11.846171     2011.488102          0.525983   
+2         270.799112        10.588497     1929.725597          2.996184   
+3          99.013588         1.222238     2231.228584          2.680929   
+4         169.955045         6.350100     2826.831668          1.298629   
+
+   phosphorus_content  potassium_content  irrigation_frequency crop_type  \
+0            0.698938           1.074339                     3   Soybean   
+1            1.137
+# [cell 33]
+df.drop(
+    columns=['field_id', 'harvest_date'],
+    inplace=True
+)
+
+# [cell 34]
+df.shape
+# output: (4800, 17)
+# [cell 35]
+X = df.drop('yield_tpha', axis=1)
+
+y = df['yield_tpha']
+# [cell 36]
+print(df['harvest_month'].value_counts().sort_index())
+
+print(df['harvest_day'].describe())
+# output: harvest_month
+1     445
+2     379
+3     430
+4     367
+5     410
+6     386
+7     395
+8     401
+9     371
+10    408
+11    401
+12    407
+Name: count, dtype: int64
+count    4800.000000
+mean       15.601667
+std         8.857493
+min         1.000000
+25%         8.000000
+50%        15.000000
+75%        23.000000
+max        31.000000
+Name: harvest_day, dtype: float64
+
+# [cell 37]
+import numpy as np
+
+df['month_sin'] = np.sin(2 * np.pi * df['harvest_month'] / 12)
+
+df['month_cos'] = np.cos(2 * np.pi * df['harvest_month'] / 12)
+# [cell 38]
+df.drop(
+    columns=['harvest_month', 'harvest_day'],
+    inplace=True
+)
+# [cell 39]
+df = pd.get_dummies(
+    df,
+    columns=['crop_type', 'region', 'season'],
+    drop_first=True,
+    dtype=int
+)
+# [cell 40]
+df.info()
+# output: <class 'pandas.DataFrame'>
+RangeIndex: 4800 entries, 0 to 4799
+Data columns (total 24 columns):
+ #   Column                Non-Null Count  Dtype  
+---  ------                --------------  -----  
+ 0   soil_ph               4800 non-null   float64
+ 1   soil_moisture         4800 non-null   float64
+ 2   avg_temperature       4800 non-null   float64
+ 3   total_rainfall        4800 non-null   float64
+ 4   fertilizer_amount     4800 non-null   float64
+ 5   pesticide_usage       4800 non-null   float64
+ 6   sunlight_hours        4800 non-null   float64
+ 7   nitrogen_content      4800 non-null   float64
+ 8   phosphorus_content    4800 non-null   float64
+ 9   potassium_content     4800 non-null   float64
+ 10  irrigation_frequency  4800 non-null   int64  
+ 11  yield_tpha            4800 non-null   float64
+ 12  month_sin             4800 non-null   float64
+ 13  month_cos             4800 non-null   float64
+ 14  crop_type_Corn        4800 non-null   int64  
+ 15  crop_type_Rice        4800 non-n
+# [cell 41]
+X = df.drop('yield_tpha', axis=1)
+
+y = df['yield_tpha']
+# [cell 42]
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42
+)
+
+print(X_train.shape)
+print(X_test.shape)
+# output: (3840, 23)
+(960, 23)
+
+# [cell 43]
+from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+# [cell 44]
+from sklearn.linear_model import LinearRegression
+
+model = LinearRegression()
+
+model.fit(X_train_scaled, y_train)
+
+y_pred = model.predict(X_test_scaled)
+# [cell 45]
+from sklearn.metrics import (
+    mean_absolute_error,
+    mean_squared_error,
+    r2_score
+)
+
+mae = mean_absolute_error(y_test, y_pred)
+
+mse = mean_squared_error(y_test, y_pred)
+
+rmse = np.sqrt(mse)
+
+r2 = r2_score(y_test, y_pred)
+
+print("MAE:", mae)
+print("MSE:", mse)
+print("RMSE:", rmse)
+print("R2 Score:", r2)
+# output: MAE: 0.5240737677719435
+MSE: 0.427008775442503
+RMSE: 0.6534590847501495
+R2 Score: 0.6827936821614884
+
+# [cell 46]
+from sklearn.tree import DecisionTreeRegressor
+
+dt_model = DecisionTreeRegressor(
+    max_depth=5,
+    random_state=42
+)
+
+dt_model.fit(X_train, y_train)
+
+dt_pred = dt_model.predict(X_test)
+# [cell 47]
+from sklearn.metrics import (
+    mean_absolute_error,
+    mean_squared_error,
+    r2_score
+)
+import numpy as np
+
+print("MAE:", mean_absolute_error(y_test, dt_pred))
+
+print("MSE:", mean_squared_error(y_test, dt_pred))
+
+print("RMSE:", np.sqrt(mean_squared_error(y_test, dt_pred)))
+
+print("R2 Score:", r2_score(y_test, dt_pred))
+
+# output: MAE: 0.559051150182475
+MSE: 0.4928692079192538
+RMSE: 0.702046442850652
+R2 Score: 0.6338688204755601
+
+# [cell 48]
+from sklearn.ensemble import RandomForestRegressor
+
+rf_model = RandomForestRegressor(
+    n_estimators=200,
+    max_depth=10,
+    random_state=42,
+    n_jobs=-1
+)
+
+rf_model.fit(X_train, y_train)
+
+rf_pred = rf_model.predict(X_test)
+# [cell 49]
+print("MAE:", mean_absolute_error(y_test, rf_pred))
+
+print("MSE:", mean_squared_error(y_test, rf_pred))
+
+print("RMSE:", np.sqrt(mean_squared_error(y_test, rf_pred)))
+
+print("R2 Score:", r2_score(y_test, rf_pred))
+# output: MAE: 0.5367557401186502
+MSE: 0.4489859049589029
+RMSE: 0.6700641051115206
+R2 Score: 0.6664678248688999
+
+# [cell 50]
+from xgboost import XGBRegressor
+
+xgb_model = XGBRegressor(
+    n_estimators=200,
+    learning_rate=0.05,
+    max_depth=4,
+    random_state=42
+)
+
+xgb_model.fit(X_train, y_train)
+
+xgb_pred = xgb_model.predict(X_test)
+# [cell 51]
+print("MAE:", mean_absolute_error(y_test, xgb_pred))
+
+print("MSE:", mean_squared_error(y_test, xgb_pred))
+
+print("RMSE:", np.sqrt(mean_squared_error(y_test, xgb_pred)))
+
+print("R2 Score:", r2_score(y_test, xgb_pred))
+# output: MAE: 0.5245306321503038
+MSE: 0.43401875245009963
+RMSE: 0.6588009960907009
+R2 Score: 0.6775862739708534
+
+# [cell 52]
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression
+
+lr_pipeline = make_pipeline(
+    StandardScaler(),
+    LinearRegression()
+)
+
+scores = cross_val_score(
+    lr_pipeline,
+    X_train,
+    y_train,
+    cv=5,
+    scoring='r2'
+)
+
+print("CV Scores:", scores)
+print("Mean R2:", scores.mean())
+print("Std:", scores.std())
+# output: CV Scores: [0.67486248 0.67171335 0.69529672 0.69594416 0.70709506]
+Mean R2: 0.6889823547200754
+Std: 0.013520335913347576
+
+# [cell 53]
+# Train model on training data
+lr_model = LinearRegression()
+
+lr_model.fit(X_train_scaled, y_train)
+
+# Feature coefficients
+importance = pd.DataFrame({
+    'Feature': X.columns,
+    'Coefficient': lr_model.coef_
+})
+
+importance['Abs_Coefficient'] = importance['Coefficient'].abs()
+
+importance = importance.sort_values(
+    by='Abs_Coefficient',
+    ascending=False
+)
+
+print(importance)
+# output:                  Feature  Coefficient  Abs_Coefficient
+4      fertilizer_amount     0.879203         0.879203
+5        pesticide_usage    -0.265475         0.265475
+3         total_rainfall     0.214230         0.214230
+1          soil_moisture     0.068294         0.068294
+2        avg_temperature    -0.062982         0.062982
+7       nitrogen_content     0.060639         0.060639
+9      potassium_content     0.056227         0.056227
+6         sunlight_hours     0.027230         0.027230
+16       crop_type_Wheat    -0.026741         0.026741
+14        crop_type_Rice    -0.026168         0.026168
+8     phosphorus_content     0.025361         0.025361
+19          region_South    -0.017032         0.017032
+10  irrigation_frequency     0.014778         0.014778
+18          region_North     0.014281         0.014281
+0                soil_ph     0.013006         0.013006
+12             month_cos     0.009548         0.009548
+13        crop_type_Corn    -0.009020         0.009020
+20        
+# [cell 54]
+plt.figure(figsize=(10, 8))
+
+sns.barplot(
+    data=importance,
+    x='Coefficient',
+    y='Feature'
+)
+
+plt.title('Linear Regression Feature Coefficients')
+plt.axvline(0, color='black', linewidth=0.8)
+plt.show()
+# output: <Figure size 1000x800 with 1 Axes>
+# [cell 55]
+plt.figure(figsize=(8, 6))
+
+sns.scatterplot(x=y_test, y=y_pred)
+
+plt.plot(
+    [y_test.min(), y_test.max()],
+    [y_test.min(), y_test.max()],
+    'r--'
+)
+
+plt.xlabel('Actual Yield')
+plt.ylabel('Predicted Yield')
+plt.title('Actual vs Predicted Yield')
+
+plt.show()
+# output: <Figure size 800x600 with 1 Axes>
+# [cell 56]
+residuals = y_test - y_pred
+
+sns.histplot(residuals, kde=True)
+
+plt.title('Residual Distribution')
+plt.xlabel('Residuals')
+plt.show()
+# output: <Figure size 640x480 with 1 Axes>
+# [cell 57]
+accuracy = 100 - (mean_absolute_error(y_test, y_pred) / y_test.mean() * 100)
+
+print("Approximate Accuracy:", accuracy, "%")
+# output: Approximate Accuracy: 91.65743547120285 %
+
+# [cell 58]
+import joblib
+import os
+
+model_path = r"E:/Projects/AgriMind-AI/models/crop_yield_prediction_model.pkl"
+
+joblib.dump(lr_model, model_path)
+
+print("Model saved:", os.path.exists(model_path))
+# output: Model saved: True
+
+# [cell 59]
+import os
+
+print(os.path.exists("models/crop_yield_prediction_model.pkl"))
+# output: True
+
+# [cell 60]
+model = joblib.load(
+    "models/crop_yield_prediction_model.pkl"
+)
+
+print("Model loaded successfully!")
+# output: Model loaded successfully!
+
+# [cell 61]
+print("X_train shape:", X_train.shape)
+print("\nFeature Names:")
+
+print(X_train.columns.tolist())
+
+print("\nTarget Name:")
+print(y_train.name)
+# output: X_train shape: (3840, 23)
+
+Feature Names:
+['soil_ph', 'soil_moisture', 'avg_temperature', 'total_rainfall', 'fertilizer_amount', 'pesticide_usage', 'sunlight_hours', 'nitrogen_content', 'phosphorus_content', 'potassium_content', 'irrigation_frequency', 'month_sin', 'month_cos', 'crop_type_Corn', 'crop_type_Rice', 'crop_type_Soybean', 'crop_type_Wheat', 'region_East', 'region_North', 'region_South', 'region_West', 'season_Spring', 'season_Summer']
+
+Target Name:
+yield_tpha
+
+# [cell 62]
+print("X_train type:", type(X_train))
+print("\nData types:")
+print(X_train.dtypes)
+
+print("\nFirst 5 rows:")
+display(X_train.head())
+# output: X_train type: <class 'pandas.DataFrame'>
+
+Data types:
+soil_ph                 float64
+soil_moisture           float64
+avg_temperature         float64
+total_rainfall          float64
+fertilizer_amount       float64
+pesticide_usage         float64
+sunlight_hours          float64
+nitrogen_content        float64
+phosphorus_content      float64
+potassium_content       float64
+irrigation_frequency      int64
+month_sin               float64
+month_cos               float64
+crop_type_Corn            int64
+crop_type_Rice            int64
+crop_type_Soybean         int64
+crop_type_Wheat           int64
+region_East               int64
+region_North              int64
+region_South              int64
+region_West               int64
+season_Spring             int64
+season_Summer             int64
+dtype: object
+
+First 5 rows:
+
+# output:        soil_ph  soil_moisture  avg_temperature  total_rainfall  \
+2758  6.190915      25.889101        13.582751      525.102055   
+2850  6.244984      49.528140        22.832340      254.172064   
+4440  7.645113      10.594245        32.007282      569.527068   
+4576  4.676263      45.729446        10.439748      111.997695   
+1774  4.657448      32.153237        16.087381      728.014367   
+
+      fertilizer_amount  pesticide_usage  sunlight_hours  nitrogen_content  \
+2758          59.208123        10.878966     1863.652015          2.074049   
+2850         249.622943         2.671615     1445.816499          0.857212   
+4440         248.487672         7.785731     1176.397307          0.756926   
+4576         106.890041        12.894262     1570.647053          1.027484   
+1774         253.475868        10.687061     1640.756088          1.172301   
+
+      phosphorus_content  potassium_content  ...  crop_type_Corn  \
+2758            0.604173           1.982074  ...               0  
+# [cell 63]
+print(df.columns.tolist())
+# output: ['soil_ph', 'soil_moisture', 'avg_temperature', 'total_rainfall', 'fertilizer_amount', 'pesticide_usage', 'sunlight_hours', 'nitrogen_content', 'phosphorus_content', 'potassium_content', 'irrigation_frequency', 'yield_tpha', 'month_sin', 'month_cos', 'crop_type_Corn', 'crop_type_Rice', 'crop_type_Soybean', 'crop_type_Wheat', 'region_East', 'region_North', 'region_South', 'region_West', 'season_Spring', 'season_Summer']
+
+# [cell 64]
+for prefix in ['crop_type_', 'region_', 'season_']:
+    cols = [c for c in df.columns if c.startswith(prefix)]
+
+    print(f"\n{prefix}")
+    print("Encoded columns:", cols)
+
+    print("Rows with all zeros:")
+    print((df[cols].sum(axis=1) == 0).sum())
+# output: 
+crop_type_
+Encoded columns: ['crop_type_Corn', 'crop_type_Rice', 'crop_type_Soybean', 'crop_type_Wheat']
+Rows with all zeros:
+982
+
+region_
+Encoded columns: ['region_East', 'region_North', 'region_South', 'region_West']
+Rows with all zeros:
+974
+
+season_
+Encoded columns: ['season_Spring', 'season_Summer']
+Rows with all zeros:
+1545
+
+# [cell 65]
+import joblib
+
+scaler_path = r"E:/Projects/AgriMind-AI/models/crop_yield_scaler.pkl"
+
+joblib.dump(scaler, scaler_path)
+
+print("Saved successfully!")
+# output: Saved successfully!
+
+# [cell 66]
+
+
+--- Notebooks/irrigation_prediction.ipynb ---
+# [cell 2]
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.pipeline import Pipeline
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+import joblib
+import os
+# [cell 4]
+df = pd.read_csv('E:/Projects/AgriMind-AI/Data/Irrigation Prediction Dataset/train.csv')
+# [cell 6]
+df.head()
+# output:    id Soil_Type  Soil_pH  Soil_Moisture  Organic_Carbon  \
+0   0     Loamy     4.92          32.58            1.01   
+1   1      Clay     7.08          56.61            0.44   
+2   2      Clay     5.69          27.71            0.81   
+3   3     Sandy     5.65          13.32            1.33   
+4   4      Clay     7.96          59.14            0.38   
+
+   Electrical_Conductivity  Temperature_C  Humidity  Rainfall_mm  \
+0                     3.05          15.01     50.61       725.99   
+1                     2.00          22.92     67.86       985.66   
+2                     2.83          26.97     92.22      2201.70   
+3                     0.87          13.32     61.57      1357.33   
+4                     0.96          20.22     91.11      1538.20   
+
+   Sunlight_Hours  ...  Crop_Type Crop_Growth_Stage  Season Irrigation_Type  \
+0            5.90  ...  Sugarcane            Sowing    Zaid            Drip   
+1            6.98  ...      Wheat        Vegetative  Kharif         Rainfed   
+# [cell 7]
+df.shape
+# output: (630000, 21)
+# [cell 8]
+df.info()
+# output: <class 'pandas.DataFrame'>
+RangeIndex: 630000 entries, 0 to 629999
+Data columns (total 21 columns):
+ #   Column                   Non-Null Count   Dtype  
+---  ------                   --------------   -----  
+ 0   id                       630000 non-null  int64  
+ 1   Soil_Type                630000 non-null  str    
+ 2   Soil_pH                  630000 non-null  float64
+ 3   Soil_Moisture            630000 non-null  float64
+ 4   Organic_Carbon           630000 non-null  float64
+ 5   Electrical_Conductivity  630000 non-null  float64
+ 6   Temperature_C            630000 non-null  float64
+ 7   Humidity                 630000 non-null  float64
+ 8   Rainfall_mm              630000 non-null  float64
+ 9   Sunlight_Hours           630000 non-null  float64
+ 10  Wind_Speed_kmh           630000 non-null  float64
+ 11  Crop_Type                630000 non-null  str    
+ 12  Crop_Growth_Stage        630000 non-null  str    
+ 13  Season                   630000 non-null  str    
+ 14  Irrigation_Type
+# [cell 10]
+df.isnull().sum()
+# output: id                         0
+Soil_Type                  0
+Soil_pH                    0
+Soil_Moisture              0
+Organic_Carbon             0
+Electrical_Conductivity    0
+Temperature_C              0
+Humidity                   0
+Rainfall_mm                0
+Sunlight_Hours             0
+Wind_Speed_kmh             0
+Crop_Type                  0
+Crop_Growth_Stage          0
+Season                     0
+Irrigation_Type            0
+Water_Source               0
+Field_Area_hectare         0
+Mulching_Used              0
+Previous_Irrigation_mm     0
+Region                     0
+Irrigation_Need            0
+dtype: int64
+# [cell 11]
+df.duplicated().sum()
+# output: np.int64(0)
+# [cell 12]
+df['id'].duplicated().sum()
+# output: np.int64(0)
+# [cell 13]
+df['Irrigation_Need'].value_counts()
+# output: Irrigation_Need
+Low       369917
+Medium    239074
+High       21009
+Name: count, dtype: int64
+# [cell 15]
+plt.figure(figsize=(8, 5))
+
+sns.countplot(
+    data=df,
+    x="Irrigation_Need",
+    order=["Low", "Medium", "High"]
+)
+
+plt.title("Irrigation Need Distribution")
+plt.xlabel("Irrigation Need")
+plt.ylabel("Count")
+plt.tight_layout()
+plt.show()
+# output: <Figure size 800x500 with 1 Axes>
+# [cell 17]
+numerical_features = df.select_dtypes(include="number").columns.drop("id")
+
+df[numerical_features].hist(
+    figsize=(16, 12),
+    bins=30,
+    edgecolor="black"
+)
+
+plt.suptitle("Numerical Features Distribution", fontsize=16)
+plt.tight_layout()
+plt.show()
+# output: <Figure size 1600x1200 with 12 Axes>
+# [cell 19]
+for col in numerical_features:
+    Q1 = df[col].quantile(0.25)
+    Q3 = df[col].quantile(0.75)
+
+    IQR = Q3 - Q1
+
+    lower_bound = Q1 - 1.5 * IQR
+    upper_bound = Q3 + 1.5 * IQR
+
+    outliers_count = (
+        (df[col] < lower_bound) |
+        (df[col] > upper_bound)
+    ).sum()
+
+    print(f"{col}: {outliers_count} outliers")
+# output: Soil_pH: 0 outliers
+Soil_Moisture: 0 outliers
+Organic_Carbon: 0 outliers
+Electrical_Conductivity: 0 outliers
+Temperature_C: 0 outliers
+Humidity: 0 outliers
+Rainfall_mm: 0 outliers
+Sunlight_Hours: 0 outliers
+Wind_Speed_kmh: 0 outliers
+Field_Area_hectare: 0 outliers
+Previous_Irrigation_mm: 0 outliers
+
+# [cell 21]
+categorical_features = df.select_dtypes(
+    include=["object", "str"]
+).columns.drop("Irrigation_Need")
+
+for col in categorical_features:
+    print(f"\n{col}: {df[col].nunique()} unique values")
+    print(df[col].value_counts())
+# output: 
+Soil_Type: 4 unique values
+Soil_Type
+Sandy    166509
+Clay     158470
+Loamy    156455
+Silt     148566
+Name: count, dtype: int64
+
+Crop_Type: 6 unique values
+Crop_Type
+Sugarcane    108910
+Rice         106697
+Cotton       104645
+Maize        104274
+Wheat        103005
+Potato       102469
+Name: count, dtype: int64
+
+Crop_Growth_Stage: 4 unique values
+Crop_Growth_Stage
+Harvest       167689
+Flowering     157563
+Vegetative    157246
+Sowing        147502
+Name: count, dtype: int64
+
+Season: 3 unique values
+Season
+Kharif    216561
+Rabi      208033
+Zaid      205406
+Name: count, dtype: int64
+
+Irrigation_Type: 4 unique values
+Irrigation_Type
+Canal        161901
+Sprinkler    161400
+Rainfed      155607
+Drip         151092
+Name: count, dtype: int64
+
+Water_Source: 4 unique values
+Water_Source
+Reservoir      162994
+River          159819
+Groundwater    154155
+Rainwater      153032
+Name: count, dtype: int64
+
+Mulching_Used: 2 unique values
+Mulching_Used
+No     316453
+Yes    313547
+Name: count, dtype: int64
+
+
+# [cell 23]
+categorical_to_analyze = [
+    "Soil_Type",
+    "Crop_Type",
+    "Crop_Growth_Stage",
+    "Season",
+    "Irrigation_Type",
+    "Water_Source",
+    "Mulching_Used",
+    "Region"
+]
+
+fig, axes = plt.subplots(4, 2, figsize=(16, 22))
+axes = axes.flatten()
+
+for i, col in enumerate(categorical_to_analyze):
+    cross_tab = pd.crosstab(
+        df[col],
+        df["Irrigation_Need"],
+        normalize="index"
+    )
+
+    cross_tab.plot(
+        kind="bar",
+        stacked=True,
+        ax=axes[i],
+        colormap="viridis"
+    )
+
+    axes[i].set_title(f"{col} vs Irrigation Need")
+    axes[i].set_ylabel("Proportion")
+    axes[i].set_xlabel(col)
+    axes[i].legend(title="Irrigation Need")
+
+plt.tight_layout()
+plt.show()
+# output: <Figure size 1600x2200 with 8 Axes>
+# [cell 24]
+numerical_features = df.select_dtypes(include="number").columns.drop("id")
+
+df.groupby("Irrigation_Need")[numerical_features].mean().T
+# output: Irrigation_Need                High          Low       Medium
+Soil_pH                    6.578282     6.487805     6.465867
+Soil_Moisture             17.669875    43.305902    29.743961
+Organic_Carbon             0.924143     0.920680     0.926116
+Electrical_Conductivity    1.690880     1.731755     1.769208
+Temperature_C             34.568134    25.347708    28.886683
+Humidity                  61.119576    61.949194    61.004887
+Rainfall_mm              989.156678  1500.534313  1444.475028
+Sunlight_Hours             7.463138     7.511125     7.521290
+Wind_Speed_kmh            14.642639     9.216424    11.793668
+Field_Area_hectare         7.530391     7.447241     7.625725
+Previous_Irrigation_mm    63.053300    61.718330    63.181715
+# [cell 25]
+features = [
+    "Soil_Moisture",
+    "Temperature_C",
+    "Rainfall_mm"
+]
+
+fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+
+for ax, col in zip(axes, features):
+    sns.boxplot(
+        data=df,
+        x="Irrigation_Need",
+        y=col,
+        ax=ax
+    )
+    ax.set_title(f"{col} vs Irrigation Need")
+
+plt.tight_layout()
+plt.show()
+# output: <Figure size 1800x500 with 3 Axes>
+# [cell 26]
+features = ["Soil_Moisture", "Temperature_C"]
+
+for col in features:
+    print(f"\n{col}")
+
+    for label in df["Irrigation_Need"].unique():
+        values = df.loc[df["Irrigation_Need"] == label, col]
+
+        Q1 = values.quantile(0.25)
+        Q3 = values.quantile(0.75)
+        IQR = Q3 - Q1
+
+        lower = Q1 - 1.5 * IQR
+        upper = Q3 + 1.5 * IQR
+
+        outliers = ((values < lower) | (values > upper)).sum()
+
+        print(f"{label}: {outliers} outliers")
+# output: 
+Soil_Moisture
+Low: 0 outliers
+Medium: 0 outliers
+High: 511 outliers
+
+Temperature_C
+Low: 0 outliers
+Medium: 0 outliers
+High: 940 outliers
+
+# [cell 27]
+for col in ["Soil_Moisture", "Temperature_C"]:
+    values = df.loc[df["Irrigation_Need"] == "High", col]
+
+    Q1 = values.quantile(0.25)
+    Q3 = values.quantile(0.75)
+    IQR = Q3 - Q1
+
+    print(f"\n{col}")
+    print("Min:", values.min())
+    print("Max:", values.max())
+    print("Lower Bound:", Q1 - 1.5 * IQR)
+    print("Upper Bound:", Q3 + 1.5 * IQR)
+# output: 
+Soil_Moisture
+Min: 8.01
+Max: 64.99
+Lower Bound: -2.155000000000001
+Upper Bound: 35.965
+
+Temperature_C
+Min: 12.02
+Max: 41.99
+Lower Bound: 21.240000000000002
+Upper Bound: 49.559999999999995
+
+# [cell 29]
+df = df.drop(columns=["id"])
+
+
+X = df.drop(columns=["Irrigation_Need"])
+y = df["Irrigation_Need"]
+
+print("Features shape:", X.shape)
+print("Target shape:", y.shape)
+
+print("\nTarget distribution:")
+print(y.value_counts(normalize=True) * 100)
+# output: Features shape: (630000, 19)
+Target shape: (630000,)
+
+Target distribution:
+Irrigation_Need
+Low       58.716984
+Medium    37.948254
+High       3.334762
+Name: proportion, dtype: float64
+
+# [cell 31]
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
+
+print("X_train:", X_train.shape)
+print("X_test:", X_test.shape)
+print("y_train:", y_train.shape)
+print("y_test:", y_test.shape)
+# output: X_train: (504000, 19)
+X_test: (126000, 19)
+y_train: (504000,)
+y_test: (126000,)
+
+# [cell 33]
+numerical_features = X_train.select_dtypes(include="number").columns.tolist()
+
+categorical_features = X_train.select_dtypes(
+    include=["object", "str", "category"]
+).columns.tolist()
+
+print("Numerical Features:", numerical_features)
+print("\nNumber of Numerical Features:", len(numerical_features))
+
+print("\nCategorical Features:", categorical_features)
+print("\nNumber of Categorical Features:", len(categorical_features))
+# output: Numerical Features: ['Soil_pH', 'Soil_Moisture', 'Organic_Carbon', 'Electrical_Conductivity', 'Temperature_C', 'Humidity', 'Rainfall_mm', 'Sunlight_Hours', 'Wind_Speed_kmh', 'Field_Area_hectare', 'Previous_Irrigation_mm']
+
+Number of Numerical Features: 11
+
+Categorical Features: ['Soil_Type', 'Crop_Type', 'Crop_Growth_Stage', 'Season', 'Irrigation_Type', 'Water_Source', 'Mulching_Used', 'Region']
+
+Number of Categorical Features: 8
+
+# [cell 35]
+preprocessor = ColumnTransformer(
+    transformers=[
+        (
+            "categorical",
+            OneHotEncoder(handle_unknown="ignore"),
+            categorical_features
+        )
+    ],
+    remainder="passthrough"
+)
+# [cell 37]
+
+rf_model = Pipeline(steps=[
+    ("preprocessor", preprocessor),
+    ("classifier", RandomForestClassifier(
+        n_estimators=100,
+        random_state=42,
+        class_weight="balanced",
+        n_jobs=-1
+    ))
+])
+# [cell 39]
+rf_model.fit(X_train, y_train)
+# output: Pipeline(steps=[('preprocessor',
+                 ColumnTransformer(remainder='passthrough',
+                                   transformers=[('categorical',
+                                                  OneHotEncoder(handle_unknown='ignore'),
+                                                  ['Soil_Type', 'Crop_Type',
+                                                   'Crop_Growth_Stage',
+                                                   'Season', 'Irrigation_Type',
+                                                   'Water_Source',
+                                                   'Mulching_Used',
+                                                   'Region'])])),
+                ('classifier',
+                 RandomForestClassifier(class_weight='balanced', n_jobs=-1,
+                                        random_state=42))])
+# [cell 41]
+y_pred = rf_model.predict(X_test)
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+
+print("\nClassification Report:\n")
+print(classification_report(y_test, y_pred))
+
+# Confusion 
+cm = confusion_matrix(y_test, y_pred, labels=["Low", "Medium", "High"])
+
+plt.figure(figsize=(7, 5))
+sns.heatmap(
+    cm,
+    annot=True,
+    fmt="d",
+    cmap="Blues",
+    xticklabels=["Low", "Medium", "High"],
+    yticklabels=["Low", "Medium", "High"]
+)
+
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.title("Random Forest - Confusion Matrix")
+plt.show()
+# output: Accuracy: 0.9857380952380952
+
+Classification Report:
+
+              precision    recall  f1-score   support
+
+        High       0.96      0.92      0.94      4202
+         Low       0.99      1.00      0.99     73983
+      Medium       0.99      0.98      0.98     47815
+
+    accuracy                           0.99    126000
+   macro avg       0.98      0.96      0.97    126000
+weighted avg       0.99      0.99      0.99    126000
+
+
+# output: <Figure size 700x500 with 2 Axes>
+# [cell 45]
+feature_names = rf_model.named_steps["preprocessor"].get_feature_names_out()
+
+importances = rf_model.named_steps["classifier"].feature_importances_
+
+feature_importance = pd.DataFrame({
+    "Feature": feature_names,
+    "Importance": importances
+}).sort_values(by="Importance", ascending=False)
+
+# Display top 15 features
+feature_importance.head(15)
+# output:                                       Feature  Importance
+33                   remainder__Soil_Moisture    0.264269
+36                   remainder__Temperature_C    0.133038
+38                     remainder__Rainfall_mm    0.103866
+40                  remainder__Wind_Speed_kmh    0.103530
+11     categorical__Crop_Growth_Stage_Harvest    0.058837
+12      categorical__Crop_Growth_Stage_Sowing    0.057138
+25              categorical__Mulching_Used_No    0.048861
+26             categorical__Mulching_Used_Yes    0.045268
+13  categorical__Crop_Growth_Stage_Vegetative    0.041995
+10   categorical__Crop_Growth_Stage_Flowering    0.039284
+42          remainder__Previous_Irrigation_mm    0.012772
+37                        remainder__Humidity    0.011457
+35         remainder__Electrical_Conductivity    0.010452
+39                  remainder__Sunlight_Hours    0.010013
+32                         remainder__Soil_pH    0.010009
+# [cell 46]
+plt.figure(figsize=(10, 7))
+
+sns.barplot(
+    data=feature_importance.head(15),
+    x="Importance",
+    y="Feature"
+)
+
+plt.title("Top 15 Feature Importances - Random Forest")
+plt.tight_layout()
+plt.show()
+# output: <Figure size 1000x700 with 1 Axes>
+# [cell 48]
+fig, axes = plt.subplots(1, 3, figsize=(18, 5))
+
+features = [
+    "Soil_Moisture",
+    "Temperature_C",
+    "Rainfall_mm"
+]
+
+for ax, col in zip(axes, features):
+    sns.boxplot(
+        data=df,
+        x="Irrigation_Need",
+        y=col,
+        order=["Low", "Medium", "High"],
+        ax=ax
+    )
+    ax.set_title(f"{col} by Irrigation Need")
+
+plt.tight_layout()
+plt.show()
+# output: <Figure size 1800x500 with 3 Axes>
+# [cell 50]
+os.makedirs("../Models", exist_ok=True)
+
+joblib.dump(
+    rf_model,
+    "../Models/irrigation_prediction_model.pkl"
+)
+
+print("Model saved successfully!")
+# output: Model saved successfully!
+
+# [cell 51]
+import os
+
+path = "../Models/irrigation_prediction_model.pkl"
+
+print("Exists:", os.path.exists(path))
+print("Size:", os.path.getsize(path) if os.path.exists(path) else "Not found")
+# output: Exists: True
+Size: 301192618
+
+# [cell 52]
+import joblib
+
+test_model = joblib.load("../Models/irrigation_prediction_model.pkl")
+
+print("Model loaded successfully!")
+print(type(test_model))
+# output: Model loaded successfully!
+<class 'sklearn.pipeline.Pipeline'>
+
+# [cell 53]
+loaded_model = joblib.load(
+    "../Models/irrigation_prediction_model.pkl"
+)
+
+sample = X_test.iloc[[0]]
+
+print("Actual:", y_test.iloc[0])
+print("Predicted:", loaded_model.predict(sample)[0])
+# output: Actual: Low
+Predicted: Low
+
+
+--- package-lock.json ---
+{
+  "name": "agrimind_react_fastapi",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {}
+}
+
+
+--- tests/test_agrimind.py ---
+import sys
+from pathlib import Path
+
+import joblib
+import pandas as pd
+from fastapi.testclient import TestClient
+
+
+ROOT = Path(__file__).resolve().parents[1]
+BACKEND = ROOT / "agrimind-ds" / "backend"
+sys.path.insert(0, str(BACKEND))
+
+import main  # noqa: E402
+
+
+client = TestClient(main.app)
+
+
+def test_health_and_tasks():
+    assert client.get("/api/health").json() == {"status": "ok"}
+    tasks = {item["slug"]: item for item in client.get("/api/tasks").json()}
+    assert set(tasks) == {"crop", "irrigation", "yield"}
+    assert all(item["data_ok"] for item in tasks.values())
+    assert all(item["model_ok"] for item in tasks.values())
+
+
+def test_crop_prediction():
+    response = client.post("/api/crop/predict", json={
+        "N": 90, "P": 42, "K": 43, "temperature": 25,
+        "humidity": 80, "ph": 6.5, "rainfall": 200,
+    })
+    assert response.status_code == 200
+    body = response.json()
+    assert body["prediction"]
+    assert body["probabilities"][0]["probability"] >= body["probabilities"][-1]["probability"]
+
+
+def test_irrigation_prediction():
+    payload = {
+        "Soil_Type": "Clay", "Soil_pH": 6.5, "Soil_Moisture": 30,
+        "Organic_Carbon": 1.2, "Electrical_Conductivity": 1.0,
+        "Temperature_C": 25, "Humidity": 60, "Rainfall_mm": 50,
+        "Sunlight_Hours": 8, "Wind_Speed_kmh": 12, "Crop_Type": "Wheat",
+        "Crop_Growth_Stage": "Vegetative", "Season": "Summer",
+        "Irrigation_Type": "Drip", "Water_Source": "Groundwater",
+        "Field_Area_hectare": 2, "Mulching_Used": "Yes",
+        "Previous_Irrigation_mm": 20, "Region": "North",
+    }
+    response = client.post("/api/irrigation/predict", json=payload)
+    assert response.status_code == 200
+    assert response.json()["prediction"] in {"Low", "Medium", "High"}
+
+
+def test_yield_prediction_and_feddan_conversion():
+    payload = {
+        "soil_ph": 6.5, "soil_moisture": 30, "avg_temperature": 25,
+        "total_rainfall": 600, "fertilizer_amount": 150,
+        "pesticide_usage": 5, "sunlight_hours": 8,
+        "nitrogen_content": 1.5, "phosphorus_content": 0.8,
+        "potassium_content": 1.2, "irrigation_frequency": 3,
+        "month": 6, "crop_type": "__baseline__", "region": "__baseline__", "season": "__baseline__",
+    }
+    response = client.post("/api/yield/predict", json=payload)
+    assert response.status_code == 200
+    body = response.json()
+    assert body["tons_per_feddan"] == body["tons_per_hectare"] * 0.42
+
+
+def test_invalid_predictions_return_422():
+    assert client.post("/api/crop/predict", json={"N": 1}).status_code == 422
+    assert client.post("/api/yield/predict", json={
+        "soil_ph": 6.5, "soil_moisture": 30, "avg_temperature": 25,
+        "total_rainfall": 600, "fertilizer_amount": 150,
+        "pesticide_usage": 5, "sunlight_hours": 8,
+        "nitrogen_content": 1.5, "phosphorus_content": 0.8,
+        "potassium_content": 1.2, "irrigation_frequency": 3,
+        "month": 13,
+    }).status_code == 422
+
+
+def test_real_artifact_feature_contracts():
+    crop = joblib.load(ROOT / "models" / "crop_recommendation_model.pkl")
+    irrigation = joblib.load(ROOT / "models" / "irrigation_prediction_model.pkl")
+    yield_model = joblib.load(ROOT / "models" / "crop_yield_prediction_model.pkl")
+    scaler = joblib.load(ROOT / "models" / "crop_yield_scaler.pkl")
+    assert list(crop.feature_names_in_) == ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]
+    assert list(irrigation.feature_names_in_) == [
+        "Soil_Type", "Soil_pH", "Soil_Moisture", "Organic_Carbon",
+        "Electrical_Conductivity", "Temperature_C", "Humidity", "Rainfall_mm",
+        "Sunlight_Hours", "Wind_Speed_kmh", "Crop_Type", "Crop_Growth_Stage",
+        "Season", "Irrigation_Type", "Water_Source", "Field_Area_hectare",
+        "Mulching_Used", "Previous_Irrigation_mm", "Region",
+    ]
+    assert yield_model.n_features_in_ == 23
+    assert scaler.n_features_in_ == 23
+
+
+def test_irrigation_shap_uses_fitted_encoding_and_matches_prediction():
+    response = client.get("/api/irrigation/explain/global")
+    assert response.status_code == 200, response.text
+    global_result = response.json()
+    assert global_result["method"] == "TreeSHAP (Saabas approximation)"
+
+    model = joblib.load(ROOT / "models" / "irrigation_prediction_model.pkl")
+    df, _, _, _ = main.ctx("irrigation")
+    sample = df[list(model.feature_names_in_)].sample(200, random_state=0).iloc[[0]]
+    expected_prediction = str(model.predict(sample)[0])
+
+    local_response = client.get("/api/irrigation/explain/local?index=0")
+    assert local_response.status_code == 200, local_response.text
+    local_result = local_response.json()
+
+    fitted_names = list(model.named_steps["preprocessor"].get_feature_names_out())
+    assert global_result["n_samples"] == 200
+    assert {item["feature"] for item in global_result["importance"]} == set(fitted_names)
+    assert local_result["prediction"] == expected_prediction
+    assert {item["feature"] for item in local_result["contributions"]} == set(fitted_names)
+    assert all(isinstance(item["feature_value"], float) for item in local_result["contributions"])
+    assert all(isinstance(item["shap"], float) for item in local_result["contributions"])
+
+
+--- tests/test_api.py ---
+from fastapi.testclient import TestClient
+from app.main import app
+c = TestClient(app)
+
+def test_quality_detects_injected_issues():
+    q = c.get("/api/datasets/irrigation/quality").json()
+    assert q["score"] < 100 and any(x["name"] == "Uniqueness" and x["score"] < 100 for x in q["checks"])
+
+def test_train_regression_metrics():
+    r = c.post("/api/models/train", json={"dataset": "yield", "algorithm": "ridge", "cv": 3}).json()
+    assert {"MAE", "RMSE", "R2"} <= set(r["test"]) and r["origin"] == "demo_synthetic"
+
+def test_crop_predict_labels_demo():
+    r = c.post("/api/predict/crop", json={}).json()
+    assert r["origin"] == "demo_synthetic" and 0 <= r["confidence"] <= 1
+
+def test_bad_algorithm_is_400():
+    assert c.post("/api/models/train", json={"dataset": "crop", "algorithm": "ridge"}).status_code == 400
